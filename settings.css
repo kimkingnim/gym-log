@@ -43,3 +43,10 @@
 @media (min-width: 850px) {
   .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
+
+.settings-version {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+  text-align: center;
+}

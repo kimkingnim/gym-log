@@ -1015,14 +1015,3 @@ body {
   .routine-sticker { width:38%; }
   .hero-content { padding-inline:12px; }
 }
-
-.release-version {
-  display: inline-block;
-  vertical-align: middle;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: #edddf5;
-  color: #603d77;
-  font-size: 13px;
-  letter-spacing: normal;
-}

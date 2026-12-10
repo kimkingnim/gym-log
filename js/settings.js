@@ -142,6 +142,7 @@ export function renderSettings(ctx) {
         ${ctx.ui.settingsEquipment ? equipmentList(ctx) : ""}
       </section>
     </div>
+    <p class="settings-version">앱 버전 v1.1.1</p>
   </div>`;
 }
 

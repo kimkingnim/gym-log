@@ -104,7 +104,7 @@ function homePage() {
     sessions.length ? `이번 주 기본 ${standardCount}회 · 짧게 ${sessions.length - standardCount}회` : ''
   ].filter(Boolean).join(' · ') || '오늘의 컨디션에 맞는 운동을 골라보세요.';
 
-  return `<div class="home"><header class="dashboard-header"><div><div class="date-line">${icon('calendar',15)} ${dateText(today(),{year:'numeric',month:'long',day:'numeric',weekday:'long'})}</div><h1>오늘의 운동 <small class="release-version">v1.1</small></h1><p>${summary}</p></div><div class="header-calendar" aria-hidden="true"><span>${localDate(today()).toLocaleDateString('en-US',{month:'short'}).toUpperCase()}</span><b>${+today().slice(-2)}</b></div></header>
+  return `<div class="home"><header class="dashboard-header"><div><div class="date-line">${icon('calendar',15)} ${dateText(today(),{year:'numeric',month:'long',day:'numeric',weekday:'long'})}</div><h1>오늘의 운동</h1><p>${summary}</p></div><div class="header-calendar" aria-hidden="true"><span>${localDate(today()).toLocaleDateString('en-US',{month:'short'}).toUpperCase()}</span><b>${+today().slice(-2)}</b></div></header>
     ${ongoing ? `<button class="resume-banner" data-action="resume">${icon('activity')}진행 중인 운동으로 돌아가기 ${icon('arrow-right',18)}</button>` : ''}
     ${ctx.state.userSettings.backup.pendingSync ? `<button class="resume-banner sync-banner" data-action="sync-pending">${icon('cloud')}백업 다시 보내기 ${icon('arrow-right',18)}</button>` : ''}
     <section aria-labelledby="mode-heading"><div class="section-heading"><h2 id="mode-heading">운동 모드 선택</h2></div><div class="mode-grid">
