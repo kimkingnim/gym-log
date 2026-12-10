@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "modes": {
+    "standard": {
+      "label": "기본 1시간",
+      "weightEquipmentIds": [
+        "lat-pulldown",
+        "leg-press",
+        "leg-extension",
+        "chest-press"
+      ],
+      "cardioEquipmentId": "treadmill",
+      "defaultCardioMinutes": 20
+    },
+    "short_combo": {
+      "label": "짧게 20분 (기구 + 유산소)",
+      "weightEquipmentIds": [
+        "lat-pulldown",
+        "leg-press"
+      ],
+      "cardioEquipmentId": "treadmill",
+      "defaultCardioMinutes": 10
+    },
+    "short_cardio": {
+      "label": "짧게 20분 (유산소만)",
+      "weightEquipmentIds": [],
+      "cardioEquipmentId": "treadmill",
+      "defaultCardioMinutes": 20
+    }
+  }
+}

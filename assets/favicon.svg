@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>운동일지</title>
+  <rect width="512" height="512" fill="#285849"/>
+  <g transform="rotate(-29 256 256)" fill="#f4f5ed">
+    <rect x="120" y="191" width="40" height="130" rx="16"/>
+    <rect x="167" y="163" width="47" height="186" rx="17"/>
+    <rect x="209" y="240" width="94" height="32" rx="4"/>
+    <rect x="298" y="163" width="47" height="186" rx="17"/>
+    <rect x="352" y="191" width="40" height="130" rx="16"/>
+  </g>
+</svg>

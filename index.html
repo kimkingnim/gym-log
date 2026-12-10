@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#250c37">
+  <meta name="description" content="오늘의 운동을 고르고, 세트와 체중을 내 기기에 기록하는 개인 운동일지">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./workout.css">
+  <link rel="stylesheet" href="./records.css">
+  <link rel="stylesheet" href="./settings.css">
+  <title>오늘 · 운동일지</title>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <aside class="rail" id="rail" aria-label="운동일지 메뉴"></aside>
+  <div class="mobile-mast" id="mobile-mast"></div>
+  <main id="main" tabindex="-1" aria-label="운동일지"><p role="status">운동일지를 여는 중…</p></main>
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴"></nav>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-inner"><header class="sheet-header"><h2 id="sheet-title"></h2><button class="icon-button" data-action="dismiss" aria-label="닫기" id="sheet-close"></button></header><div id="sheet-content"></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>운동일지를 사용하려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

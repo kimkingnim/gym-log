@@ -1,0 +1,45 @@
+.settings-page { color: #3f304a; }
+.settings-page .page-heading { margin: 0 0 22px; }
+.settings-page .page-heading h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.065em; line-height: 1.18; }
+.settings-grid { display: grid; gap: 16px; }
+.settings-card { padding: clamp(18px, 3vw, 26px); min-width: 0; align-self: start; }
+.settings-title { display: flex; gap: 11px; align-items: center; margin-bottom: 11px; }
+.settings-title h2 { margin: 0; font-size: 1.12rem; line-height: 1.35; letter-spacing: -.04em; }
+.settings-icon { width: 36px; height: 36px; border-radius: 11px; background: #eee5f6; color: #6f4c86; display: grid; place-items: center; flex: none; }
+.settings-description { margin: 3px 0 17px; color: #5e6d62; font-size: .9rem; line-height: 1.65; word-break: keep-all; }
+.settings-row { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e3e7df; font-size: .9rem; padding: 5px 0; }
+.settings-row:last-child { border-bottom: 0; }
+.settings-row .button { min-height: 38px; padding: 6px 12px; }
+.settings-stepper { display: inline-flex; align-items: center; gap: 2px; background: #f5eef8; border-radius: 11px; padding: 1px 3px; }
+.settings-stepper button { display: grid; place-items: center; height: 40px; width: 35px; background: transparent; border: 0; border-radius: 10px; color: #664b78; cursor: pointer; }
+.settings-stepper button:hover:not(:disabled) { background: #e7ecdf; }
+.settings-stepper button:disabled { opacity: .35; }
+.settings-stepper output { min-width: 38px; text-align: center; white-space: nowrap; font-size: 1rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.settings-stepper small { margin-left: 2px; font-size: .75rem; font-weight: 500; }
+.settings-switch { width: 48px; height: 30px; border-radius: 20px; background: #d7dcd3; border: 0; padding: 4px; display: flex; align-items: center; cursor: pointer; }
+.settings-switch span { width: 22px; height: 22px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #20392c25; }
+.settings-switch[aria-checked="true"] { background: #664088; }
+.settings-switch[aria-checked="true"] span { margin-left: auto; }
+.settings-last { border-bottom: 0; margin-bottom: 12px; }
+.settings-last div { display: grid; gap: 4px; text-align: right; }
+.settings-last strong { font-size: .85rem; }
+.settings-last small { color: #5e6d62; }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-actions .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 auto; font-size: .85rem; white-space: nowrap; }
+.settings-equipment-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 0 0; min-height: 43px; border: 0; color: #354e40; background: transparent; font-size: .9rem; cursor: pointer; }
+.settings-equipment-toggle span:last-child { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.settings-equipment-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.settings-catalog-group { margin-top: 17px; padding-top: 14px; border-top: 1px solid #e3e7df; }
+.settings-catalog-group h3 { font-size: .78rem; font-weight: 600; margin: 0 0 10px; color: #5e6d62; }
+.settings-catalog-item { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; font-size: .88rem; padding: 6px 0; }
+.settings-catalog-item span { color: #5e6d62; font-size: .8rem; }
+.settings-form { display: grid; gap: 10px; }
+.settings-form label { font-size: .85rem; margin-top: 5px; font-weight: 650; }
+.settings-form input { box-sizing: border-box; width: 100%; min-width: 0; height: 46px; border-radius: 10px; border: 1px solid #cdd5ca; background: #fff; color: #20382e; padding: 0 12px; font: inherit; }
+.settings-form p { margin: 0; line-height: 1.6; font-size: .9rem; }
+.settings-import-count { color: #664088; padding: 12px; background: #f1f4eb; border-radius: 10px; }
+.settings-form .settings-error { color: #a3402e; font-size: .83rem; }
+.settings-error:empty { display: none; }
+@media (min-width: 850px) {
+  .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
