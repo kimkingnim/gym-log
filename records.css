@@ -48,9 +48,6 @@
 .rec-day.rec-today { border-color: var(--accent); color: var(--accent); font-weight: 750; }
 .rec-marks { display: flex; gap: 3px; justify-content: center; position: absolute; bottom: 4px; left: 0; right: 0; }
 .rec-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.rec-standard { background: var(--accent); }
-.rec-short { background: #d990bc; }
-.rec-rest { background: #a49ac9; }
 .rec-weight { background: #6795b0; }
 .rec-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .rec-legend > span, .rec-rest-note { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: .74rem; }
@@ -86,3 +83,27 @@
   .rec-switch button { padding-inline: 8px; }
   .rec-deltas > div { padding-left: 8px; }
 }
+
+.rec-day.rec-marked {
+  align-content: start;
+  padding-top: 4px;
+}
+.rec-marks {
+  align-items: center;
+  gap: 2px;
+}
+.rec-stamp {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.rec-marks-compact .rec-stamp {
+  width: 9px;
+}
+.rec-marks-compact {
+  gap: 1px;
+}
+.rec-marked:has(.rec-standard) { background: #f4ebfa; }
+.rec-marked:has(.rec-short) { background: #faedf3; }
+.rec-marked:has(.rec-rest) { background: #f0edf8; }

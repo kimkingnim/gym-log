@@ -99,6 +99,12 @@ function monthKey(isoMonth, offset) {
   return new Date(Date.UTC(year, month - 1 + offset, 1)).toISOString().slice(0, 7);
 }
 
+function calendarMark(type) {
+  return type === 'weight'
+    ? '<i class="rec-dot rec-weight" aria-hidden="true"></i>'
+    : `<img class="rec-stamp rec-${type}" src="./assets/stamp-${type}.png" alt="" width="12" height="11">`;
+}
+
 function calendar(ctx) {
   const today = ctx.today();
   const month = ctx.ui.recordMonth ?? today.slice(0, 7);
@@ -119,8 +125,8 @@ function calendar(ctx) {
     const date = month + '-' + String(i).padStart(2, '0');
     const types = [...(marks.get(date) ?? [])];
     const summary = types.map(type => markLabels[type]).join(', ');
-    cells += `<button type="button" class="rec-day${date === today ? ' rec-today' : ''}" data-action="rec-day" data-date="${date}" aria-label="${dateTitle(date)}${summary ? ', ' + summary : ''}" ${date === today ? 'aria-current="date"' : ''}>
-      <span>${i}</span><span class="rec-marks" aria-hidden="true">${types.map(type => `<i class="rec-dot rec-${type}"></i>`).join('')}</span></button>`;
+    cells += `<button type="button" class="rec-day${types.length ? ' rec-marked' : ''}${date === today ? ' rec-today' : ''}" data-action="rec-day" data-date="${date}" aria-label="${dateTitle(date)}${summary ? ', ' + summary : ''}" ${date === today ? 'aria-current="date"' : ''}>
+      <span>${i}</span><span class="rec-marks${types.length > 2 ? ' rec-marks-compact' : ''}" aria-hidden="true">${types.map(calendarMark).join('')}</span></button>`;
   }
   return `<section class="panel rec-calendar"><h2 class="section-title">출석 달력</h2>
     <div class="rec-month"><strong>${year}년 ${monthIndex}월</strong><div>
@@ -129,7 +135,7 @@ function calendar(ctx) {
     </div></div>
     <div class="rec-weekdays" aria-hidden="true">${weekdays.map(day => '<span>' + day + '</span>').join('')}</div>
     <div class="rec-grid">${cells}</div>
-    <div class="rec-legend">${Object.entries(markLabels).map(([key, name]) => `<span><i class="rec-dot rec-${key}"></i>${name}</span>`).join('')}</div>
+    <div class="rec-legend">${Object.entries(markLabels).map(([key, name]) => `<span>${calendarMark(key)}${name}</span>`).join('')}</div>
   </section>`;
 }
 

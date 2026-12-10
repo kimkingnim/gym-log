@@ -164,7 +164,7 @@ function renderTimer(ctx) {
 
 export function tickWorkout(ctx) {
   const session = ctx.state.activeSession;
-  if (!session || settleStale(ctx) || !session.restEndsAt) return;
+  if (!session || !session.restEndsAt) return;
   const remaining = remainingTime(session);
   if (!remaining) {
     delete session.restEndsAt;
@@ -185,7 +185,7 @@ function renderList(ctx) {
   const hasData = countEntries(session.items) > 0;
   return `<div class="wk-page">
     ${backButton(ctx, 'wk-home', '오늘로 돌아가기')}
-    <header class="wk-head"><div class="eyebrow">${ctx.esc(routineName(ctx, session.mode))}</div><h1 class="page-heading">오늘의 운동</h1><p class="muted">비어 있는 기구부터 시작하세요.</p></header>
+    <header class="wk-head"><div class="eyebrow">${ctx.esc(routineName(ctx, session.mode))}</div><h1 class="page-heading">오늘의 운동</h1><p class="muted">비어 있는 기구부터 시작하세요.</p><p class="wk-screen-status" data-screen-wake-status hidden></p></header>
     <section class="panel wk-progress"><div><strong>운동 진행도</strong><b>${done}<small> / ${total}개</small></b></div>
       <progress value="${done}" max="${total}" aria-label="완료한 운동"></progress></section>
     ${renderTimer(ctx)}
@@ -274,6 +274,7 @@ function renderDetail(ctx) {
     <header class="wk-head">
       <div class="wk-detail-meta"><span>${CATEGORIES[info.category] || '장비'}</span> ${ctx.esc(info.manufacturer || '제조사 확인 필요')}</div>
       <h1 class="page-heading">${ctx.esc(info.name)}</h1>
+      <p class="wk-screen-status" data-screen-wake-status hidden></p>
       ${previous ? `<p class="muted">지난번 · ${lastSummary(previous)}</p>` : ''}
       ${info.alternativeIds?.length ? `<button class="wk-link" data-action="wk-replace">${ctx.icon('repeat', 15)} 다른 ${item.type === 'cardio' ? '유산소' : '기구'}로 바꾸기</button>` : ''}
     </header>

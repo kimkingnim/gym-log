@@ -1,3 +1,4 @@
+import { syncWorkoutScreen } from './workout-screen.js';
 import { loadState, saveState, esc, today, STORAGE_KEY } from './store.js';
 import { icon } from './icons.js';
 import { renderWorkout, handleWorkout, tickWorkout, startWorkout, settleStale } from './workout.js';
@@ -113,11 +114,17 @@ function homePage() {
     <button class="mini-mode rest-mode" data-action="rest" aria-pressed="${rest}"><span class="mode-symbol">${icon(rest?'check':'leaf',22)}</span><strong>${rest?'휴식일 기록됨':'오늘은 휴식'}</strong><span class="mini-description">${rest?'눌러서 휴식 기록 취소':'운동을 쉬는 날로 기록하기'}</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button></div></section>
     <section class="activity-section" aria-labelledby="activity-heading"><div class="section-heading"><h2 id="activity-heading">나의 활동</h2><button class="text-link" data-action="nav" data-page="records">전체 기록 ${icon('arrow-right',16)}</button></div><div class="metric-grid">${weekCard()}${weightCard()}</div></section></div>`;
 }
+function updateWorkoutScreen() {
+  const session = ctx.state.activeSession;
+  const stale = session && settleStale(ctx);
+  const enabled = ctx.state.userSettings.keepWorkoutScreenOn !== false;
+  void syncWorkoutScreen(Boolean(session && !stale && enabled && ctx.ui.page === 'workout'));
+}
 function render() {
   renderShell();
   const pages = {today:homePage, workout:renderWorkout, records:renderRecords, settings:renderSettings};
   main.innerHTML = (pages[ctx.ui.page] || homePage)(ctx);
-  if (ctx.state.activeSession) settleStale(ctx);
+  updateWorkoutScreen();
 }
 function act(action, el) {
   if (action === 'dismiss') { if(!locked) closeModal(); return; }
@@ -171,8 +178,24 @@ async function boot() {
   sheet.addEventListener('cancel',event=>{if(locked)event.preventDefault()});
   sheet.addEventListener('click',e=>{if(e.target===sheet&&!locked)closeModal()});
   window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY || e.key===null) {try{syncState()}catch(error){reportError(error)}}});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden) {syncState();settleStale(ctx)}});
-  setInterval(()=>{if(!document.hidden){if(currentDay!==today()){currentDay=today();render()}tickWorkout(ctx)}},1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncState();
+    updateWorkoutScreen();
+  });
+  window.addEventListener('pagehide', () => void syncWorkoutScreen(false));
+  window.addEventListener('pageshow', updateWorkoutScreen);
+  setInterval(() => {
+    if (document.hidden) return;
+    if (currentDay !== today()) {
+      currentDay = today();
+      render();
+    }
+    if (settleStale(ctx)) {
+      void syncWorkoutScreen(false);
+      return;
+    }
+    tickWorkout(ctx);
+  }, 1000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>toast('오프라인 준비에 실패했어요. 연결 후 새로고침해 주세요.'));
 }
 boot().catch(error=>{main.innerHTML=`<section class="panel startup-error"><h1>운동일지를 열 수 없어요</h1><p>${esc(error.message)}</p><button class="button primary" id="retry-load">다시 열기</button></section>`;document.getElementById('retry-load').onclick=()=>location.reload()});

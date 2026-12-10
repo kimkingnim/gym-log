@@ -169,3 +169,8 @@
   .wk-stepper small { display: none; }
   .wk-check { width: 25px; }
 }
+
+.wk-head .wk-screen-status {
+  color: var(--muted);
+  font-size: .78rem;
+}

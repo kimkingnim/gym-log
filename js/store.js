@@ -7,6 +7,7 @@ export function createState() {
       defaultRestSeconds: 60,
       defaultStandardCardioMin: 20,
       defaultShortCardioMin: 10,
+      keepWorkoutScreenOn: true,
       machineSettings: {},
       backup: {
         autoBackupEnabled: false,
@@ -60,6 +61,7 @@ function validSettings(settings, snapshot) {
       || !positiveInt(settings.defaultStandardCardioMin) || !positiveInt(settings.defaultShortCardioMin)
       || !object(settings.machineSettings) || !object(settings.backup)) return false;
 
+  if ('keepWorkoutScreenOn' in settings && typeof settings.keepWorkoutScreenOn !== 'boolean') return false;
   if ('defaultSets' in settings && (!positiveInt(settings.defaultSets) || settings.defaultSets > 100)) return false;
   if ('defaultReps' in settings && !positiveInt(settings.defaultReps)) return false;
   if ('defaultShortOnlyCardioMin' in settings && !positiveInt(settings.defaultShortOnlyCardioMin)) return false;

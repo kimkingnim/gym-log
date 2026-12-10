@@ -1,3 +1,4 @@
+import { screenWakeLockSupported } from "./workout-screen.js";
 import { exportSnapshot, normalizeImport } from "./store.js";
 
 const defaultControls = {
@@ -108,6 +109,7 @@ function backupTime(value) {
 export function renderSettings(ctx) {
   const backup = ctx.state.userSettings.backup;
   const configured = Boolean(backup.appsScriptUrl && backup.secretToken);
+  const wakeSupported = screenWakeLockSupported();
   const status = currentUpload ? "백업 중" : (statusLabels[backup.lastBackupStatus] || "대기");
   return `<div class="settings-page">
     <div class="page-heading"><h1>설정</h1></div>
@@ -115,6 +117,13 @@ export function renderSettings(ctx) {
       <section class="panel settings-card">
         ${cardTitle(ctx, "timer", "운동 기본값")}
         ${Object.entries(defaultControls).map(entry => defaultRow(ctx, entry)).join("")}
+        <div class="settings-row">
+          <span id="workout-screen-label">운동 중 화면 켜두기</span>
+          <button type="button" class="settings-switch" role="switch" aria-labelledby="workout-screen-label"
+            aria-checked="${wakeSupported && ctx.state.userSettings.keepWorkoutScreenOn !== false}"
+            data-action="workout-screen-toggle" ${wakeSupported ? "" : "disabled"}><span></span></button>
+        </div>
+        ${wakeSupported ? "" : '<p class="settings-description">이 브라우저에서는 화면 켜두기를 지원하지 않아요.</p>'}
       </section>
       <section class="panel settings-card">
         ${cardTitle(ctx, "file", "파일 백업 · 복원")}
@@ -142,7 +151,7 @@ export function renderSettings(ctx) {
         ${ctx.ui.settingsEquipment ? equipmentList(ctx) : ""}
       </section>
     </div>
-    <p class="settings-version">앱 버전 v1.1.1</p>
+    <p class="settings-version">앱 버전 v1.2</p>
   </div>`;
 }
 
@@ -305,6 +314,11 @@ export function handleSettings(action, el, ctx) {
       ctx.render();
       break;
     }
+    case "workout-screen-toggle":
+      ctx.state.userSettings.keepWorkoutScreenOn = ctx.state.userSettings.keepWorkoutScreenOn === false;
+      ctx.save();
+      ctx.render();
+      break;
     case "settings-equipment":
       ctx.ui.settingsEquipment = !ctx.ui.settingsEquipment;
       ctx.render();
