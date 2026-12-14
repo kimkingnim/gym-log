@@ -1,3 +1,5 @@
+import { restStatusForDays } from './attendance.js';
+
 const DAY_MS = 86_400_000;
 const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
 const markLabels = { standard: '기본', short: '짧게', rest: '휴식', weight: '체중' };
@@ -118,11 +120,12 @@ function calendar(ctx) {
     marks.get(date).add(type);
   }
   for (const session of ctx.state.workoutHistory) mark(session.date, session.mode === 'standard' ? 'standard' : 'short');
-  for (const date of ctx.state.restDays) mark(date, 'rest');
   for (const entry of ctx.state.weightLogs) mark(entry.date, 'weight');
+  const restStatus = restStatusForDays(ctx.state, today);
   let cells = '<span></span>'.repeat(firstWeekday);
   for (let i = 1; i <= days; i++) {
     const date = month + '-' + String(i).padStart(2, '0');
+    if (restStatus(date)) mark(date, 'rest');
     const types = [...(marks.get(date) ?? [])];
     const summary = types.map(type => markLabels[type]).join(', ');
     cells += `<button type="button" class="rec-day${types.length ? ' rec-marked' : ''}${date === today ? ' rec-today' : ''}" data-action="rec-day" data-date="${date}" aria-label="${dateTitle(date)}${summary ? ', ' + summary : ''}" ${date === today ? 'aria-current="date"' : ''}>
@@ -198,11 +201,12 @@ function workoutDetail(ctx, session, editing) {
 
 function showDay(ctx, date, editingId) {
   const sessions = ctx.state.workoutHistory.filter(session => session.date === date);
-  const isRest = ctx.state.restDays.includes(date);
+  const restStatus = restStatusForDays(ctx.state, ctx.today())(date);
+  const restLabel = restStatus === 'automatic' ? '휴식일 · 운동 기록 없음' : '휴식일';
   ctx.modal(dateTitle(date), `<div class="rec-detail">${detailWeight(ctx, date)}
-    ${isRest ? '<p class="rec-rest-note"><i class="rec-dot rec-rest"></i> 휴식일</p>' : ''}
+    ${restStatus ? `<p class="rec-rest-note">${calendarMark('rest')} ${restLabel}</p>` : ''}
     ${sessions.map(session => workoutDetail(ctx, session, editingId === session.id)).join('')}
-    ${sessions.length || isRest ? '' : '<p class="muted">이날 완료한 운동이 없어요.</p>'}</div>`);
+    ${sessions.length || restStatus ? '' : '<p class="muted">이날 완료한 운동이 없어요.</p>'}</div>`);
 }
 
 function confirmDeletion(ctx, date, id) {

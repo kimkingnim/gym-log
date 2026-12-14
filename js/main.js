@@ -1,3 +1,4 @@
+import { restStatusForDays } from './attendance.js';
 import { syncWorkoutScreen } from './workout-screen.js';
 import { loadState, saveState, esc, today, STORAGE_KEY } from './store.js';
 import { icon } from './icons.js';
@@ -69,10 +70,11 @@ function weekCard() {
   const workouts = ctx.state.workoutHistory.filter(s=>days.includes(s.date));
   const standard = workouts.filter(s=>s.mode === 'standard').length;
   const short = workouts.length - standard;
-  const rest = days.filter(d=>ctx.state.restDays.includes(d)).length;
+  const restStatus = restStatusForDays(ctx.state, today());
+  const rest = days.filter(date => restStatus(date)).length;
   const strip = days.map((date,i) => {
     const entries = workouts.filter(s=>s.date === date);
-    const state = entries.length ? (entries.some(s=>s.mode === 'standard') ? 'standard' : 'short') : ctx.state.restDays.includes(date) ? 'rest' : '';
+    const state = entries.length ? (entries.some(s=>s.mode === 'standard') ? 'standard' : 'short') : restStatus(date) ? 'rest' : '';
     const label = state ? {standard:'기본 운동', short:'짧은 운동', rest:'휴식'}[state] : '기록 없음';
     return `<div class="week-day ${state} ${date === today() ? 'current' : ''}" aria-label="${date}, ${label}"><span>${'월화수목금토일'[i]}</span><b>${state && state!=='rest' ? icon('check',16) : +date.slice(-2)}</b></div>`;
   }).join('');
