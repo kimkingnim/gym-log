@@ -1,3 +1,5 @@
+import { dailyRoutine } from './routines.js';
+
 const DIFFICULTIES = { light: '가벼움', moderate: '적당함', heavy: '무거움' };
 const CATEGORIES = { machine: '머신', cardio: '유산소', dumbbell: '덤벨', accessory: '소도구' };
 const FOUR_HOURS = 4 * 60 * 60 * 1000;
@@ -55,12 +57,13 @@ export function startWorkout(mode, ctx) {
     showList(ctx);
     return;
   }
-  const routine = ctx.modes[mode];
+  const date = ctx.today();
+  const routine = dailyRoutine(ctx, mode, date);
   if (!routine) return;
   const now = new Date().toISOString();
   const items = [...routine.weightEquipmentIds, routine.cardioEquipmentId].map(id => createItem(ctx, id, mode));
   ctx.state.activeSession = {
-    id: `session_${crypto.randomUUID()}`, date: ctx.today(), mode,
+    id: `session_${crypto.randomUUID()}`, date, mode,
     startedAt: now, lastUpdatedAt: now, items
   };
   ctx.save();
