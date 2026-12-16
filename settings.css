@@ -50,3 +50,9 @@
   font-size: .78rem;
   text-align: center;
 }
+
+.settings-catalog-details {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+}

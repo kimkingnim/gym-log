@@ -9,7 +9,7 @@ const defaultControls = {
   defaultShortCardioMin: { label: "기구 + 짧은 유산소", unit: "분", step: 5, min: 5, max: 240 },
   defaultShortOnlyCardioMin: { label: "짧게 · 유산소만", unit: "분", fallback: 20, step: 5, min: 5, max: 240 }
 };
-const categoryLabels = { machine: "머신", cardio: "유산소", dumbbell: "덤벨", accessory: "소도구" };
+const inventoryGroups = ["하체", "상체 밀기", "상체 당기기", "팔", "코어", "코어·후면", "복합 기구", "유산소", "프리웨이트", "소도구", "회복·이완"];
 const statusLabels = { idle: "대기", pending: "백업 대기", success: "백업 완료", failed: "백업 실패" };
 let currentUpload = null;
 let queuedUpload = false;
@@ -86,18 +86,37 @@ function readConnection(ctx) {
   ctx.toast("연결 설정을 저장했어요.");
 }
 
-function equipmentList(ctx) {
+function equipmentList(ctx, equipment) {
   const personal = ctx.state.userSettings.machineSettings;
-  const equipment = Object.values(ctx.catalog);
-  return Object.entries(categoryLabels).map(([key, label]) => {
-    const items = equipment.filter(item => item.category === key);
+  return inventoryGroups.map(group => {
+    const items = equipment.filter(item => item.inventoryGroup === group);
     if (!items.length) return "";
-    return `<div class="settings-catalog-group"><h3>${label}</h3>${items.map(item => {
-      const fields = (item.settingFields || []).map(field => {
+    return `<div class="settings-catalog-group"><h3>${group}</h3>${items.map(item => {
+      const modelInName = item.modelName && item.name.endsWith(" · " + item.modelName);
+      const manufacturerInName = item.manufacturer && item.name.endsWith(" · " + item.manufacturer);
+      const specifications = [
+        manufacturerInName ? null : item.manufacturer,
+        modelInName ? null : item.modelName,
+        item.quantity ? item.quantity + (item.category === "accessory" && item.id !== "belt-vibration-massager" ? "개" : "대") : null,
+        item.identification,
+        item.variant,
+      ].filter(Boolean);
+      const personalSettings = (item.settingFields || []).map(field => {
         const setting = personal[item.id]?.[field.key];
-        return `${ctx.esc(field.label)} ${setting == null ? "미설정" : ctx.esc(setting)}`;
+        return field.label + " " + (setting ?? "미설정");
       });
-      return `<div class="settings-catalog-item"><strong>${ctx.esc(item.name)}</strong><span>${fields.join(" · ") || ctx.esc(item.manufacturer || "확인 필요")}</span></div>`;
+      const weights = item.weightsKg
+        ? item.weightsKg.join(" / ") + " kg" + (item.unitsPerWeight ? " · 무게별 " + item.unitsPerWeight + "개" : "") +
+          (item.weightListStatus ? " · " + item.weightListStatus : "")
+        : "";
+      return `<div class="settings-catalog-item">
+        <strong>${ctx.esc(item.name)}</strong>
+        <div class="settings-catalog-details">
+          ${specifications.length ? `<span>${ctx.esc(specifications.join(" · "))}</span>` : ""}
+          ${weights ? `<span>${ctx.esc(weights)}</span>` : ""}
+          ${personalSettings.length ? `<span>${ctx.esc(personalSettings.join(" · "))}</span>` : ""}
+        </div>
+      </div>`;
     }).join("")}</div>`;
   }).join("");
 }
@@ -107,6 +126,7 @@ function backupTime(value) {
 }
 
 export function renderSettings(ctx) {
+  const equipment = Object.values(ctx.catalog).filter(item => item.inventoryGroup);
   const backup = ctx.state.userSettings.backup;
   const configured = Boolean(backup.appsScriptUrl && backup.secretToken);
   const wakeSupported = screenWakeLockSupported();
@@ -147,11 +167,11 @@ export function renderSettings(ctx) {
       </section>
       <section class="panel settings-card">
         ${cardTitle(ctx, "dumbbell", "등록된 장비")}
-        <button type="button" class="settings-equipment-toggle" data-action="settings-equipment" aria-expanded="${!!ctx.ui.settingsEquipment}"><span>장비 목록과 내 세팅</span><span>${Object.keys(ctx.catalog).length}개 ${ctx.icon("chevron-down", 17)}</span></button>
-        ${ctx.ui.settingsEquipment ? equipmentList(ctx) : ""}
+        <button type="button" class="settings-equipment-toggle" data-action="settings-equipment" aria-expanded="${!!ctx.ui.settingsEquipment}"><span>장비 목록과 내 세팅</span><span>${equipment.length}개 ${ctx.icon("chevron-down", 17)}</span></button>
+        ${ctx.ui.settingsEquipment ? equipmentList(ctx, equipment) : ""}
       </section>
     </div>
-    <p class="settings-version">앱 버전 v1.2.1</p>
+    <p class="settings-version">앱 버전 v1.3</p>
   </div>`;
 }
 
