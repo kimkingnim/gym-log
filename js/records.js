@@ -1,3 +1,5 @@
+import { segmentMinutes, validSegments } from './treadmill.js';
+import { readSegment, segmentDescription, segmentFields } from './treadmill-view.js';
 import { restStatusForDays } from './attendance.js';
 
 const DAY_MS = 86_400_000;
@@ -181,6 +183,13 @@ function workoutDetail(ctx, session, editing) {
     const name = ctx.esc(ctx.catalog[item.equipmentId]?.name ?? item.equipmentId);
     const difficulty = levels[item.perceivedDifficulty];
     const title = `<div class="rec-detail-item-head"><strong>${name}</strong>${difficulty ? '<span>' + difficulty + '</span>' : ''}</div>`;
+    if (item.treadmillSegments) {
+      const segments = item.treadmillSegments.map((segment, s) => editing
+        ? `<fieldset class="rec-tm-segment"><legend>${s + 1}구간</legend>${segmentFields(segment, `tm-${index}-${s}-`)}</fieldset>`
+        : `<li>${segmentDescription(segment)}</li>`).join('');
+      return `<div class="rec-detail-item">${title}<p class="muted">총 ${item.minutes}분</p>
+        ${editing ? segments : `<ol class="rec-tm-list">${segments}</ol>`}</div>`;
+    }
     if (item.type === 'cardio') {
       const value = editing ? metricInput('min-' + index, item.minutes, name + ' 시간', '분', 1, 1) : item.minutes + '분';
       return `<div class="rec-detail-item">${title}<div class="rec-detail-row"><span>유산소 시간</span><div>${value}</div></div></div>`;
@@ -258,8 +267,17 @@ export function handleRecords(action, el, ctx) {
       if (action === 'rec-edit-session') showDay(ctx, session.date, id);
       if (action === 'rec-delete-session') confirmDeletion(ctx, session.date, id);
       if (action === 'rec-update-session' && el.reportValidity() && el.querySelector('button[type="submit"]')) {
+        const updatedSegments = session.items.map((item, i) =>
+          item.treadmillSegments?.map((_, s) => readSegment(el, `tm-${i}-${s}-`)));
+        if (updatedSegments.some(segments => segments && !validSegments(segments))) {
+          ctx.toast('시간, 속도와 경사를 확인해 주세요.');
+          break;
+        }
         session.items.forEach((item, i) => {
-          if (item.type === 'cardio') item.minutes = formValue(el, 'min-' + i);
+          if (updatedSegments[i]) {
+            item.treadmillSegments = updatedSegments[i];
+            item.minutes = segmentMinutes(updatedSegments[i]);
+          } else if (item.type === 'cardio') item.minutes = formValue(el, 'min-' + i);
           else item.sets.forEach((set, s) => {
             set.weightKg = formValue(el, 'kg-' + i + '-' + s);
             set.reps = formValue(el, 'rep-' + i + '-' + s);

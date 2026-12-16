@@ -1,3 +1,4 @@
+import { normalizeTreadmillIds, TREADMILL_ID, segmentMinutes, validSegments, validTimer } from './treadmill.js';
 import { ROUTINE_STYLES } from './routines.js';
 
 export const STORAGE_KEY = 'gym_pwa_state_v1';
@@ -65,6 +66,7 @@ function validSettings(settings, snapshot) {
       || !object(settings.machineSettings) || !object(settings.backup)) return false;
 
   if ('keepWorkoutScreenOn' in settings && typeof settings.keepWorkoutScreenOn !== 'boolean') return false;
+  if ('treadmillSegments' in settings && !validSegments(settings.treadmillSegments)) return false;
   if ('defaultSets' in settings && (!positiveInt(settings.defaultSets) || settings.defaultSets > 100)) return false;
   if ('defaultReps' in settings && !positiveInt(settings.defaultReps)) return false;
   if ('defaultShortOnlyCardioMin' in settings && !positiveInt(settings.defaultShortOnlyCardioMin)) return false;
@@ -101,6 +103,10 @@ function validItem(item, archived) {
       || !difficulties.includes(item.perceivedDifficulty)) return false;
 
   if (item.type === 'cardio') {
+    if ('treadmillSegments' in item && (item.equipmentId !== TREADMILL_ID ||
+        !validSegments(item.treadmillSegments) || segmentMinutes(item.treadmillSegments) !== item.minutes)) return false;
+    if ('treadmillTimer' in item && (archived || item.completed || item.equipmentId !== TREADMILL_ID ||
+        !validTimer(item.treadmillTimer, item.minutes))) return false;
     return positiveInt(item.minutes) && typeof item.completed === 'boolean' && (!archived || item.completed);
   }
   if (item.type !== 'weight' || !Array.isArray(item.sets) || item.sets.length === 0) return false;
@@ -159,7 +165,7 @@ export function loadState() {
     throw new Error('저장된 데이터를 읽을 수 없습니다. 백업 파일을 확인해 주세요.');
   }
   if (!validateState(state)) throw new Error('저장된 데이터 형식을 확인해 주세요.');
-  return state;
+  return normalizeTreadmillIds(state);
 }
 
 export function saveState(state) {
@@ -178,7 +184,7 @@ export function exportSnapshot(state) {
 
 export function normalizeImport(snapshot, currentState = createState()) {
   if (!validRoot(snapshot, true)) throw new Error('v1 백업 파일의 필수 항목이나 기록 형식이 올바르지 않습니다.');
-  const state = JSON.parse(JSON.stringify(snapshot));
+  const state = normalizeTreadmillIds(JSON.parse(JSON.stringify(snapshot)));
   delete state.exportedAt;
   const local = currentState.userSettings.backup;
   state.userSettings.backup = {

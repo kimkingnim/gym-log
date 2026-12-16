@@ -268,3 +268,56 @@ dialog:has(> .sheet-inner .equipment-guide) > .sheet-inner > .sheet-header {
 }
 .sheet-header h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .sheet-header .icon-button { flex: none; }
+
+.tm-card { display: grid; gap: 12px; }
+.tm-card .wk-section-top > strong { color: var(--accent); white-space: nowrap; font-size: .9rem; }
+.tm-card .wk-cardio-time { padding: 0; }
+.tm-card .wk-add { margin: 0; min-height: 44px; }
+.tm-note { font-size: .8rem; }
+.tm-segments { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.tm-segments button {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 11px;
+  border: 1px solid var(--wk-line);
+  border-radius: 10px;
+  background: var(--paper);
+  text-align: left;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.tm-segments b { color: var(--accent); }
+.tm-timer { padding: 13px; border-radius: 12px; background: var(--wk-tint); }
+.tm-timer-heading, .tm-timer-actions, .tm-edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tm-timer-heading b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.tm-timer p { font-size: .86rem; margin: 4px 0 10px; }
+.tm-timer-actions { justify-content: flex-start; flex-wrap: wrap; }
+.tm-edit { display: grid; gap: 15px; }
+.tm-edit-actions { justify-content: flex-end; flex-wrap: wrap; }
+.tm-fields, .tm-incline { display: grid; gap: 8px; }
+.tm-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tm-incline { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) 72px; }
+.tm-fields label { display: grid; gap: 5px; min-width: 0; font-size: .82rem; font-weight: 650; }
+.tm-fields input, .tm-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px;
+  font-size: 16px;
+}
+.rec-tm-segment { min-width: 0; border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; padding: 8px 10px; }
+.rec-tm-segment legend { color: var(--accent); }
+.rec-tm-list { margin: 5px 0 0; padding-inline-start: 23px; font-size: .86rem; line-height: 1.65; }
+.tm-segments [aria-current="step"] button { background: var(--wk-tint); border-color: #9d81b4; opacity: 1; }

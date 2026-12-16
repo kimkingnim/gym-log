@@ -32,7 +32,7 @@
     {
       "standard": ["leg-press", "lat-pulldown", "chest-press", "leg-curl"],
       "short_combo": ["leg-curl", "chest-press"],
-      "cardio": "treadmill-m990t"
+      "cardio": "treadmill"
     },
     {
       "standard": ["leg-press-45", "seated-row", "shoulder-press", "abdominal-machine"],
@@ -47,7 +47,7 @@
     {
       "standard": ["leg-press", "seated-row", "chest-press", "leg-curl"],
       "short_combo": ["leg-press", "seated-row"],
-      "cardio": "treadmill-lt7xl"
+      "cardio": "treadmill"
     },
     {
       "standard": ["leg-press-45", "lat-pulldown", "dumbbell-shoulder-press", "arm-curl"],

@@ -71,8 +71,7 @@
         "recumbent-bike",
         "stair-climber-m650sd",
         "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "quantity": 4,
       "summary3Lines": {
@@ -105,8 +104,7 @@
         "elliptical-m770e",
         "stair-climber-m650sd",
         "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "quantity": 2,
       "summary3Lines": {
@@ -139,8 +137,7 @@
         "elliptical-m770e",
         "stair-climber-m650sd",
         "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "quantity": 5,
       "summary3Lines": {
@@ -172,8 +169,7 @@
         "recumbent-bike",
         "elliptical-m770e",
         "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "quantity": 1,
       "summary3Lines": {
@@ -722,8 +718,7 @@
         "recumbent-bike",
         "elliptical-m770e",
         "stair-climber-m650sd",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "quantity": 2,
       "summary3Lines": {
@@ -743,76 +738,6 @@
           "몸을 손잡이에 매달지 말고 균형을 잡기 어려우면 속도를 낮춰요."
         ],
         "reference": "stairs"
-      }
-    },
-    {
-      "id": "treadmill-m990t",
-      "category": "cardio",
-      "inventoryGroup": "유산소",
-      "name": "러닝머신 · M990T",
-      "manufacturer": "MOTUS",
-      "modelName": "M990T",
-      "alternativeIds": [
-        "upright-bike",
-        "recumbent-bike",
-        "elliptical-m770e",
-        "stair-climber-m650sd",
-        "lexco-stair-climber",
-        "treadmill-lt7xl"
-      ],
-      "quantity": 3,
-      "summary3Lines": {
-        "target": "걷기·달리기",
-        "setup": "정지 버튼과 안전 클립의 위치를 확인해요.",
-        "form": "낮은 속도에서 시작하고 앞을 봐요."
-      },
-      "settingFields": [],
-      "usageGuide": {
-        "steps": [
-          "벨트가 멈춘 상태에서 올라가고, 안전 클립이 있으면 옷에 고정해요.",
-          "낮은 속도로 걷기 시작하고 균형이 잡힌 뒤 속도나 경사를 한 번에 조금씩 바꿔요.",
-          "마칠 때 감속한 뒤 벨트가 완전히 멈추면 내려와요."
-        ],
-        "cautions": [
-          "빠른 속도에서 옆으로 뛰어내리거나 몸을 돌리지 않아요.",
-          "어지럽거나 균형을 잃으면 손잡이를 잡고 정지 버튼이나 안전 클립을 써요."
-        ],
-        "reference": "treadmill"
-      }
-    },
-    {
-      "id": "treadmill-lt7xl",
-      "category": "cardio",
-      "inventoryGroup": "유산소",
-      "name": "러닝머신 · LT7xL",
-      "manufacturer": "LEXCO",
-      "modelName": "LT7xL",
-      "alternativeIds": [
-        "upright-bike",
-        "recumbent-bike",
-        "elliptical-m770e",
-        "stair-climber-m650sd",
-        "lexco-stair-climber",
-        "treadmill-m990t"
-      ],
-      "quantity": 10,
-      "summary3Lines": {
-        "target": "걷기·달리기",
-        "setup": "정지 버튼과 안전 클립의 위치를 확인해요.",
-        "form": "낮은 속도에서 시작하고 앞을 봐요."
-      },
-      "settingFields": [],
-      "usageGuide": {
-        "steps": [
-          "벨트가 멈춘 상태에서 올라가고, 안전 클립이 있으면 옷에 고정해요.",
-          "낮은 속도로 걷기 시작하고 균형이 잡힌 뒤 속도나 경사를 한 번에 조금씩 바꿔요.",
-          "마칠 때 감속한 뒤 벨트가 완전히 멈추면 내려와요."
-        ],
-        "cautions": [
-          "빠른 속도에서 옆으로 뛰어내리거나 몸을 돌리지 않아요.",
-          "어지럽거나 균형을 잃으면 손잡이를 잡고 정지 버튼이나 안전 클립을 써요."
-        ],
-        "reference": "treadmill"
       }
     },
     {
@@ -1143,9 +1068,9 @@
     {
       "id": "treadmill",
       "category": "cardio",
-      "name": "러닝머신",
-      "manufacturer": "확인 필요",
-      "modelName": "확인 필요",
+      "name": "런닝머신",
+      "manufacturer": null,
+      "modelName": null,
       "summary3Lines": {
         "target": "걷기·달리기",
         "setup": "정지 버튼과 안전 클립의 위치를 확인해요.",
@@ -1162,9 +1087,7 @@
         "recumbent-bike",
         "elliptical-m770e",
         "stair-climber-m650sd",
-        "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "lexco-stair-climber"
       ],
       "usageGuide": {
         "steps": [
@@ -1177,7 +1100,9 @@
           "어지럽거나 균형을 잃으면 손잡이를 잡고 정지 버튼이나 안전 클립을 써요."
         ],
         "reference": "treadmill"
-      }
+      },
+      "inventoryGroup": "유산소",
+      "quantity": 13
     },
     {
       "id": "hack-squat",
@@ -1275,8 +1200,7 @@
         "elliptical-m770e",
         "stair-climber-m650sd",
         "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "usageGuide": {
         "steps": [
@@ -1313,8 +1237,7 @@
         "elliptical-m770e",
         "stair-climber-m650sd",
         "lexco-stair-climber",
-        "treadmill-m990t",
-        "treadmill-lt7xl"
+        "treadmill"
       ],
       "usageGuide": {
         "steps": [

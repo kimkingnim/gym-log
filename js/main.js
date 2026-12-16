@@ -1,3 +1,4 @@
+import { TREADMILL_ID, segmentMinutes } from './treadmill.js';
 import { equipmentArt } from './equipment-art.js';
 import { showEquipmentGuide } from './equipment-guide.js';
 import { dailyRoutine, routineStyle } from './routines.js';
@@ -57,17 +58,29 @@ function renderShell() {
 }
 const localDate = date => new Date(date + 'T12:00:00');
 const dateText = (date,options) => localDate(date).toLocaleDateString('ko-KR',options);
+function savedTreadmillSegments(routine) {
+  return routine?.cardioEquipmentId === TREADMILL_ID ? ctx.state.userSettings.treadmillSegments : undefined;
+}
+function cardioTarget(mode, routine) {
+  const settings = ctx.state.userSettings;
+  const segments = savedTreadmillSegments(routine);
+  if (segments) return segmentMinutes(segments);
+  if (mode === 'short_cardio') return settings.defaultShortOnlyCardioMin ?? 20;
+  if (mode === 'short_combo') return settings.defaultShortCardioMin;
+  return settings.defaultStandardCardioMin;
+}
 function previewMode(mode) {
   const date = ctx.today();
   const routine = dailyRoutine(ctx, mode, date);
   if (!routine) { editCustomRoutine(ctx); return; }
-  const settings = ctx.state.userSettings;
-  const minutesByMode = {standard: settings.defaultStandardCardioMin, short_combo: settings.defaultShortCardioMin, short_cardio: settings.defaultShortOnlyCardioMin ?? 20};
-  const lastMinutes = minutesByMode[mode];
+  const savedSegments = savedTreadmillSegments(routine);
+  const cardioNote = savedSegments
+    ? `런닝머신 ${savedSegments.length}구간 · 총 ${segmentMinutes(savedSegments)}분`
+    : `유산소 기본 목표 ${cardioTarget(mode, routine)}분 · 지난 기록이 있으면 자동 채움`;
   const items = [...routine.weightEquipmentIds, routine.cardioEquipmentId];
   const list = items.map(id => `<li><button type="button" class="preview-equipment" data-action="equipment-view" data-id="${esc(id)}"><span class="equipment-thumb">${equipmentArt(id)}</span><strong>${esc(ctx.catalog[id]?.name || id)}</strong><small>${id === routine.cardioEquipmentId ? '유산소' : '웨이트'}</small>${icon('chevron-right',15)}</button></li>`).join('');
   const description = mode === 'short_cardio' ? '유산소만 진행하는 루틴이에요.' : '헬스장에서 비어 있는 기구부터 시작하세요.';
-  modal(routine.label, `<p class="modal-lead">${description}</p><p class="preview-hint">기구를 누르면 그림과 사용법을 볼 수 있어요.</p><ul class="preview-list">${list}</ul><p class="preview-note">${icon('clock',16)} 유산소 기본 목표 ${lastMinutes}분 · 지난 기록이 있으면 자동 채움</p><button class="button primary full" data-action="start" data-mode="${mode}" data-routine-date="${date}">${icon('dumbbell',19)}운동 시작</button>`);
+  modal(routine.label, `<p class="modal-lead">${description}</p><p class="preview-hint">기구를 누르면 그림과 사용법을 볼 수 있어요.</p><ul class="preview-list">${list}</ul><p class="preview-note">${icon('clock',16)} ${cardioNote}</p><button class="button primary full" data-action="start" data-mode="${mode}" data-routine-date="${date}">${icon('dumbbell',19)}운동 시작</button>`);
 }
 function selectShort() {
   const shortCombo = dailyRoutine(ctx, 'short_combo');
@@ -75,7 +88,7 @@ function selectShort() {
   if (!shortCombo || !shortCardio) { editCustomRoutine(ctx); return; }
   const weights = shortCombo.weightEquipmentIds.map(id => esc(ctx.catalog[id].name)).join(' · ');
   const cardio = esc(ctx.catalog[shortCardio.cardioEquipmentId].name);
-  modal('짧게 20분', `<p class="modal-lead">오늘 할 운동 구성을 선택하세요.</p><div class="short-choices"><button data-action="preview" data-mode="short_combo"><span class="choice-icon">${icon('dumbbell',23)}</span><span><strong>기구 ${shortCombo.weightEquipmentIds.length}개 + 짧은 유산소</strong><small>${weights}</small></span>${icon('chevron-right',17)}</button><button data-action="preview" data-mode="short_cardio"><span class="choice-icon">${icon('shoe',24)}</span><span><strong>유산소만 ${ctx.state.userSettings.defaultShortOnlyCardioMin ?? 20}분</strong><small>${cardio}</small></span>${icon('chevron-right',17)}</button></div>`);
+  modal('짧게 20분', `<p class="modal-lead">오늘 할 운동 구성을 선택하세요.</p><div class="short-choices"><button data-action="preview" data-mode="short_combo"><span class="choice-icon">${icon('dumbbell',23)}</span><span><strong>기구 ${shortCombo.weightEquipmentIds.length}개 + 짧은 유산소</strong><small>${weights}</small></span>${icon('chevron-right',17)}</button><button data-action="preview" data-mode="short_cardio"><span class="choice-icon">${icon('shoe',24)}</span><span><strong>유산소만 ${cardioTarget('short_cardio', shortCardio)}분</strong><small>${cardio}</small></span>${icon('chevron-right',17)}</button></div>`);
 }
 function weekCard() {
   const now = localDate(today());
@@ -108,11 +121,14 @@ function weightCard() {
 }
 function homePage() {
   const rest = ctx.state.restDays.includes(today());
-  const normalMinutes = ctx.state.userSettings.defaultStandardCardioMin;
-  const shortMinutes = ctx.state.userSettings.defaultShortCardioMin;
+  const standard = dailyRoutine(ctx, 'standard');
+  const shortCombo = dailyRoutine(ctx, 'short_combo');
+  const shortCardio = dailyRoutine(ctx, 'short_cardio');
+  const normalMinutes = cardioTarget('standard', standard);
+  const shortMinutes = cardioTarget('short_combo', shortCombo);
   const ongoing = Boolean(ctx.state.activeSession);
-  const standardCountLabel = dailyRoutine(ctx, 'standard')?.weightEquipmentIds.length ?? 4;
-  const shortCountLabel = dailyRoutine(ctx, 'short_combo')?.weightEquipmentIds.length ?? 2;
+  const standardCountLabel = standard?.weightEquipmentIds.length ?? 4;
+  const shortCountLabel = shortCombo?.weightEquipmentIds.length ?? 2;
   const primaryLabel = routineStyle(ctx) === 'custom' ? '내 기구로 운동' : '오늘의 전신 루틴';
   const {recent, delta} = weightSummary();
   const monday = localDate(today());
@@ -130,7 +146,7 @@ function homePage() {
     ${ctx.state.userSettings.backup.pendingSync ? `<button class="resume-banner sync-banner" data-action="sync-pending">${icon('cloud')}백업 다시 보내기 ${icon('arrow-right',18)}</button>` : ''}
     <section aria-labelledby="mode-heading"><div class="section-heading"><h2 id="mode-heading">운동 모드 선택</h2>${renderRoutineStyle(ctx)}</div><div class="mode-grid">
     <article class="hero-card"><img class="routine-sticker" src="./assets/hero.webp" alt="" width="341" height="282"><div class="hero-content"><span class="hero-label">${icon('dumbbell',15)} ${primaryLabel}</span><h3>기본 1시간</h3><div class="hero-stats"><span>${icon('layers',16)}웨이트 ${standardCountLabel}종</span><i></i><span>${icon('clock',16)}유산소 ${normalMinutes}분</span></div><button class="hero-cta" data-action="preview" data-mode="standard">루틴 확인하기 ${icon('arrow-right',18)}</button></div></article>
-    <button class="mini-mode short-mode" data-action="short"><span class="mode-symbol">${icon('zap',22)}</span><strong>짧게 20분</strong><span class="mini-description">웨이트 ${shortCountLabel}종 + 유산소 ${shortMinutes}분<br>또는 유산소만 ${ctx.state.userSettings.defaultShortOnlyCardioMin ?? 20}분</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button>
+    <button class="mini-mode short-mode" data-action="short"><span class="mode-symbol">${icon('zap',22)}</span><strong>짧게 20분</strong><span class="mini-description">웨이트 ${shortCountLabel}종 + 유산소 ${shortMinutes}분<br>또는 유산소만 ${cardioTarget('short_cardio', shortCardio)}분</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button>
     <button class="mini-mode rest-mode" data-action="rest" aria-pressed="${rest}"><span class="mode-symbol">${icon(rest?'check':'leaf',22)}</span><strong>${rest?'휴식일 기록됨':'오늘은 휴식'}</strong><span class="mini-description">${rest?'눌러서 휴식 기록 취소':'운동을 쉬는 날로 기록하기'}</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button></div></section>
     <section class="activity-section" aria-labelledby="activity-heading"><div class="section-heading"><h2 id="activity-heading">나의 활동</h2><button class="text-link" data-action="nav" data-page="records">전체 기록 ${icon('arrow-right',16)}</button></div><div class="metric-grid">${weekCard()}${weightCard()}</div></section></div>`;
 }

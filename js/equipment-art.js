@@ -190,7 +190,6 @@ drawings['dumbbell-lateral-raise'] = drawings.dumbbells;
 drawings['stationary-bike'] = drawings['upright-bike'];
 drawings.stepmill = drawings['lexco-stair-climber'];
 drawings['stair-climber-m650sd'] = drawings.stepmill;
-drawings['treadmill-lt7xl'] = drawings['treadmill-m990t'] = drawings.treadmill;
 
 function callout([name,x,y,labelY],right) {
   const center = right ? 208 : -28;

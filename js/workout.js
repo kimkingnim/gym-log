@@ -1,3 +1,5 @@
+import { TREADMILL_ID, segmentMinutes } from './treadmill.js';
+import { handleTreadmill, renderTreadmill, tickTreadmill } from './treadmill-view.js';
 import { equipmentArt } from './equipment-art.js';
 import { showEquipmentGuide } from './equipment-guide.js';
 import { dailyRoutine, routineStyle } from './routines.js';
@@ -42,7 +44,10 @@ function createItem(ctx, id, mode, replacedFromId = null) {
   const previous = previousItem(ctx, id);
   const base = { equipmentId: id, replacedFromId, perceivedDifficulty: null };
   if (info.category === 'cardio') {
-    return { ...base, type: 'cardio', minutes: previous?.minutes ?? cardioDefault(ctx, mode), completed: false };
+    const segments = id === TREADMILL_ID ? ctx.state.userSettings.treadmillSegments : null;
+    const minutes = segments ? segmentMinutes(segments) : previous?.minutes ?? cardioDefault(ctx, mode);
+    return { ...base, type: 'cardio', minutes, completed: false,
+      ...(segments ? {treadmillSegments: structuredClone(segments)} : {}) };
   }
   const saved = previous?.sets?.filter(s => s.completed) ?? [];
   const count = ctx.state.userSettings.defaultSets ?? 3;
@@ -86,7 +91,11 @@ function touch(ctx) {
 
 function completedItems(items) {
   return items.flatMap(item => {
-    if (item.type === 'cardio') return item.completed ? [{ ...item }] : [];
+    if (item.type === 'cardio') {
+      if (!item.completed) return [];
+      const { treadmillTimer, ...record } = item;
+      return [record];
+    }
     const sets = item.sets.filter(set => set.completed);
     return sets.length ? [{ ...item, sets }] : [];
   });
@@ -170,7 +179,9 @@ function renderTimer(ctx) {
 
 export function tickWorkout(ctx) {
   const session = ctx.state.activeSession;
-  if (!session || !session.restEndsAt) return;
+  if (!session) return;
+  if (ctx.ui.workoutView === 'detail') tickTreadmill(ctx, session.items[ctx.ui.workoutIndex]);
+  if (!session.restEndsAt) return;
   const remaining = remainingTime(session);
   if (!remaining) {
     delete session.restEndsAt;
@@ -265,11 +276,14 @@ function renderSets(ctx, item, info) {
 }
 
 function renderCardio(ctx, item) {
-  return `<section class="panel wk-cardio"><h2 class="section-title">유산소 시간</h2>
-    <div class="wk-cardio-time"><button class="button secondary" data-action="wk-minutes" data-direction="-1" ${item.minutes <= 1 ? 'disabled' : ''}>−5분</button>
-      <strong>${item.minutes}<small>분</small></strong><button class="button secondary" data-action="wk-minutes" data-direction="1">+5분</button></div>
-    <button class="button ${item.completed ? 'secondary' : 'primary'} wk-full" data-action="wk-cardio-done" aria-pressed="${item.completed}">${ctx.icon('check', 17)} ${item.completed ? '유산소 완료됨' : '유산소 완료'}</button>
-  </section>`;
+  const timeControls = (timerActive = false) => `<div class="wk-cardio-time">
+    <button class="button secondary" data-action="wk-minutes" data-direction="-1" ${timerActive || item.minutes <= 1 ? 'disabled' : ''}>−5분</button>
+    <strong>${item.minutes}<small>분</small></strong>
+    <button class="button secondary" data-action="wk-minutes" data-direction="1" ${timerActive ? 'disabled' : ''}>+5분</button>
+  </div>`;
+  const done = `<button class="button ${item.completed ? 'secondary' : 'primary'} wk-full" data-action="wk-cardio-done" aria-pressed="${item.completed}">${ctx.icon('check', 17)} ${item.completed ? '유산소 완료됨' : '유산소 완료'}</button>`;
+  if (item.equipmentId === TREADMILL_ID) return renderTreadmill(ctx, item, timeControls, done);
+  return `<section class="panel wk-cardio"><h2 class="section-title">유산소 시간</h2>${timeControls()}${done}</section>`;
 }
 
 function renderDetail(ctx) {
@@ -281,7 +295,7 @@ function renderDetail(ctx) {
   return `<div class="wk-page">
     ${backButton(ctx, 'wk-list', '운동 목록')}
     <header class="wk-head">
-      <div class="wk-detail-meta"><span>${CATEGORIES[info.category] || '장비'}</span> ${ctx.esc(info.manufacturer || '제조사 확인 필요')}</div>
+      <div class="wk-detail-meta"><span>${CATEGORIES[info.category] || '장비'}</span> ${info.id === TREADMILL_ID ? '' : ctx.esc(info.manufacturer || '제조사 확인 필요')}</div>
       <h1 class="page-heading">${ctx.esc(info.name)}</h1>
       <p class="wk-screen-status" data-screen-wake-status hidden></p>
       ${previous ? `<p class="muted">지난번 · ${lastSummary(previous)}</p>` : ''}
@@ -361,6 +375,10 @@ function handleSessionAction(action, el, ctx) {
   const item = session.items[index];
   if (!item) return;
   const info = equip(ctx, item.equipmentId);
+  if (item.equipmentId === TREADMILL_ID && action.startsWith('wk-tm-')) {
+    if (handleTreadmill(action, el, ctx, item)) touch(ctx);
+    return;
+  }
   const set = item.sets?.[Number(el.dataset.set)];
   const field = el.dataset.field;
   const direction = Number(el.dataset.direction);
@@ -413,8 +431,14 @@ function handleSessionAction(action, el, ctx) {
         session.restEndsAt = Date.now() + ctx.state.userSettings.defaultRestSeconds * 1000;
       }
       break;
-    case 'wk-minutes': item.minutes = Math.max(1, item.minutes + direction * 5); break;
-    case 'wk-cardio-done': item.completed = !item.completed; break;
+    case 'wk-minutes':
+      item.minutes = Math.max(1, item.minutes + direction * 5);
+      delete item.treadmillTimer;
+      break;
+    case 'wk-cardio-done':
+      item.completed = !item.completed;
+      delete item.treadmillTimer;
+      break;
     case 'wk-difficulty':
       if (!Object.hasOwn(DIFFICULTIES, el.dataset.value) || !countEntries([item])) return;
       item.perceivedDifficulty = el.dataset.value;
