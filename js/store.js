@@ -1,3 +1,5 @@
+import { ROUTINE_STYLES } from './routines.js';
+
 export const STORAGE_KEY = 'gym_pwa_state_v1';
 
 export function createState() {
@@ -8,6 +10,7 @@ export function createState() {
       defaultStandardCardioMin: 20,
       defaultShortCardioMin: 10,
       keepWorkoutScreenOn: true,
+      routineStyle: 'varied',
       machineSettings: {},
       backup: {
         autoBackupEnabled: false,
@@ -66,6 +69,17 @@ function validSettings(settings, snapshot) {
   if ('defaultReps' in settings && !positiveInt(settings.defaultReps)) return false;
   if ('defaultShortOnlyCardioMin' in settings && !positiveInt(settings.defaultShortOnlyCardioMin)) return false;
 
+  if ('routineStyle' in settings && (typeof settings.routineStyle !== 'string' || !Object.hasOwn(ROUTINE_STYLES, settings.routineStyle))) return false;
+  if ('customRoutine' in settings || settings.routineStyle === 'custom') {
+    const custom = settings.customRoutine;
+    if (!object(custom) || !safeKey(custom.cardio)) return false;
+    for (const [mode, limit] of Object.entries({standard: 4, short_combo: 2})) {
+      const ids = custom[mode];
+      if (!Array.isArray(ids) || ids.length < 1 || ids.length > limit ||
+          !ids.every(safeKey) || !unique(ids)) return false;
+    }
+  }
+
   for (const [id, fields] of Object.entries(settings.machineSettings)) {
     if (!safeKey(id) || !object(fields)) return false;
     for (const [key, value] of Object.entries(fields)) {
@@ -104,6 +118,7 @@ function validSession(session, archived) {
   if (!object(session) || !safeKey(session.id) || !validDate(session.date)
       || !modes.includes(session.mode) || !validTime(session.startedAt)
       || !Array.isArray(session.items) || !session.items.every(item => validItem(item, archived))) return false;
+  if ('routineStyle' in session && (typeof session.routineStyle !== 'string' || !Object.hasOwn(ROUTINE_STYLES, session.routineStyle))) return false;
   if ('restEndsAt' in session && !positiveInt(session.restEndsAt)) return false;
   if (archived) return session.status === 'completed' && validTime(session.finishedAt);
   return session.items.length > 0 && validTime(session.lastUpdatedAt);

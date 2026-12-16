@@ -1,4 +1,5 @@
-import { dailyRoutine } from './routines.js';
+import { dailyRoutine, routineStyle } from './routines.js';
+import { renderRoutineStyle, editCustomRoutine, changeRoutineArea, handleRoutineSettings } from './routine-settings.js';
 import { restStatusForDays } from './attendance.js';
 import { syncWorkoutScreen } from './workout-screen.js';
 import { loadState, saveState, esc, today, STORAGE_KEY } from './store.js';
@@ -53,6 +54,7 @@ const dateText = (date,options) => localDate(date).toLocaleDateString('ko-KR',op
 function previewMode(mode) {
   const date = ctx.today();
   const routine = dailyRoutine(ctx, mode, date);
+  if (!routine) { editCustomRoutine(ctx); return; }
   const settings = ctx.state.userSettings;
   const minutesByMode = {standard: settings.defaultStandardCardioMin, short_combo: settings.defaultShortCardioMin, short_cardio: settings.defaultShortOnlyCardioMin ?? 20};
   const lastMinutes = minutesByMode[mode];
@@ -64,9 +66,10 @@ function previewMode(mode) {
 function selectShort() {
   const shortCombo = dailyRoutine(ctx, 'short_combo');
   const shortCardio = dailyRoutine(ctx, 'short_cardio');
+  if (!shortCombo || !shortCardio) { editCustomRoutine(ctx); return; }
   const weights = shortCombo.weightEquipmentIds.map(id => esc(ctx.catalog[id].name)).join(' · ');
   const cardio = esc(ctx.catalog[shortCardio.cardioEquipmentId].name);
-  modal('짧게 20분', `<p class="modal-lead">오늘 할 운동 구성을 선택하세요.</p><div class="short-choices"><button data-action="preview" data-mode="short_combo"><span class="choice-icon">${icon('dumbbell',23)}</span><span><strong>기구 2개 + 짧은 유산소</strong><small>${weights}</small></span>${icon('chevron-right',17)}</button><button data-action="preview" data-mode="short_cardio"><span class="choice-icon">${icon('shoe',24)}</span><span><strong>유산소만 ${ctx.state.userSettings.defaultShortOnlyCardioMin ?? 20}분</strong><small>${cardio}</small></span>${icon('chevron-right',17)}</button></div>`);
+  modal('짧게 20분', `<p class="modal-lead">오늘 할 운동 구성을 선택하세요.</p><div class="short-choices"><button data-action="preview" data-mode="short_combo"><span class="choice-icon">${icon('dumbbell',23)}</span><span><strong>기구 ${shortCombo.weightEquipmentIds.length}개 + 짧은 유산소</strong><small>${weights}</small></span>${icon('chevron-right',17)}</button><button data-action="preview" data-mode="short_cardio"><span class="choice-icon">${icon('shoe',24)}</span><span><strong>유산소만 ${ctx.state.userSettings.defaultShortOnlyCardioMin ?? 20}분</strong><small>${cardio}</small></span>${icon('chevron-right',17)}</button></div>`);
 }
 function weekCard() {
   const now = localDate(today());
@@ -102,6 +105,9 @@ function homePage() {
   const normalMinutes = ctx.state.userSettings.defaultStandardCardioMin;
   const shortMinutes = ctx.state.userSettings.defaultShortCardioMin;
   const ongoing = Boolean(ctx.state.activeSession);
+  const standardCountLabel = dailyRoutine(ctx, 'standard')?.weightEquipmentIds.length ?? 4;
+  const shortCountLabel = dailyRoutine(ctx, 'short_combo')?.weightEquipmentIds.length ?? 2;
+  const primaryLabel = routineStyle(ctx) === 'custom' ? '내 기구로 운동' : '오늘의 전신 루틴';
   const {recent, delta} = weightSummary();
   const monday = localDate(today());
   monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
@@ -116,9 +122,9 @@ function homePage() {
   return `<div class="home"><header class="dashboard-header"><div><div class="date-line">${icon('calendar',15)} ${dateText(today(),{year:'numeric',month:'long',day:'numeric',weekday:'long'})}</div><h1>오늘의 운동</h1><p>${summary}</p></div><div class="header-calendar" aria-hidden="true"><span>${localDate(today()).toLocaleDateString('en-US',{month:'short'}).toUpperCase()}</span><b>${+today().slice(-2)}</b></div></header>
     ${ongoing ? `<button class="resume-banner" data-action="resume">${icon('activity')}진행 중인 운동으로 돌아가기 ${icon('arrow-right',18)}</button>` : ''}
     ${ctx.state.userSettings.backup.pendingSync ? `<button class="resume-banner sync-banner" data-action="sync-pending">${icon('cloud')}백업 다시 보내기 ${icon('arrow-right',18)}</button>` : ''}
-    <section aria-labelledby="mode-heading"><div class="section-heading"><h2 id="mode-heading">운동 모드 선택</h2></div><div class="mode-grid">
-    <article class="hero-card"><img class="routine-sticker" src="./assets/hero.webp" alt="" width="341" height="282"><div class="hero-content"><span class="hero-label">${icon('dumbbell',15)} 오늘의 전신 루틴</span><h3>기본 1시간</h3><div class="hero-stats"><span>${icon('layers',16)}웨이트 4종</span><i></i><span>${icon('clock',16)}유산소 ${normalMinutes}분</span></div><button class="hero-cta" data-action="preview" data-mode="standard">루틴 확인하기 ${icon('arrow-right',18)}</button></div></article>
-    <button class="mini-mode short-mode" data-action="short"><span class="mode-symbol">${icon('zap',22)}</span><strong>짧게 20분</strong><span class="mini-description">웨이트 2종 + 유산소 ${shortMinutes}분<br>또는 유산소만 ${ctx.state.userSettings.defaultShortOnlyCardioMin ?? 20}분</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button>
+    <section aria-labelledby="mode-heading"><div class="section-heading"><h2 id="mode-heading">운동 모드 선택</h2>${renderRoutineStyle(ctx)}</div><div class="mode-grid">
+    <article class="hero-card"><img class="routine-sticker" src="./assets/hero.webp" alt="" width="341" height="282"><div class="hero-content"><span class="hero-label">${icon('dumbbell',15)} ${primaryLabel}</span><h3>기본 1시간</h3><div class="hero-stats"><span>${icon('layers',16)}웨이트 ${standardCountLabel}종</span><i></i><span>${icon('clock',16)}유산소 ${normalMinutes}분</span></div><button class="hero-cta" data-action="preview" data-mode="standard">루틴 확인하기 ${icon('arrow-right',18)}</button></div></article>
+    <button class="mini-mode short-mode" data-action="short"><span class="mode-symbol">${icon('zap',22)}</span><strong>짧게 20분</strong><span class="mini-description">웨이트 ${shortCountLabel}종 + 유산소 ${shortMinutes}분<br>또는 유산소만 ${ctx.state.userSettings.defaultShortOnlyCardioMin ?? 20}분</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button>
     <button class="mini-mode rest-mode" data-action="rest" aria-pressed="${rest}"><span class="mode-symbol">${icon(rest?'check':'leaf',22)}</span><strong>${rest?'휴식일 기록됨':'오늘은 휴식'}</strong><span class="mini-description">${rest?'눌러서 휴식 기록 취소':'운동을 쉬는 날로 기록하기'}</span><span class="mini-arrow">${icon('arrow-up-right',18)}</span></button></div></section>
     <section class="activity-section" aria-labelledby="activity-heading"><div class="section-heading"><h2 id="activity-heading">나의 활동</h2><button class="text-link" data-action="nav" data-page="records">전체 기록 ${icon('arrow-right',16)}</button></div><div class="metric-grid">${weekCard()}${weightCard()}</div></section></div>`;
 }
@@ -139,6 +145,7 @@ function act(action, el) {
   if (action === 'nav') { go(el.dataset.page); return; }
   if (action === 'resume') { go('workout'); return; }
   if (action === 'sync-pending') { return ctx.retryBackup(); }
+  if (handleRoutineSettings(action, el, ctx)) return;
   if (['preview','short','rest','start'].includes(action) && ctx.state.activeSession) { go('workout'); return; }
   if (action === 'preview') { previewMode(el.dataset.mode); return; }
   if (action === 'short') { selectShort(); return; }
@@ -191,7 +198,13 @@ async function boot() {
   render();
   document.addEventListener('click', event=>{const el=event.target.closest('[data-action]');if(el && el.tagName !== 'FORM' && !el.disabled) dispatch(el.dataset.action,el)});
   document.addEventListener('submit', event=>{if(event.target.matches('form[data-action]')){event.preventDefault();dispatch(event.target.dataset.action,event.target)}});
-  document.addEventListener('change', async event=>{if(event.target.matches('input[type=file][data-import]')) {try{await handleImport(event.target,ctx)}catch(e){reportError(e)}}});
+  document.addEventListener('change', async event => {
+    const field = event.target;
+    if (field.matches('select[data-routine-area]')) changeRoutineArea(ctx, field);
+    if (field.matches('input[type=file][data-import]')) {
+      try { await handleImport(field, ctx); } catch (error) { reportError(error); }
+    }
+  });
   sheet.addEventListener('cancel',event=>{if(locked)event.preventDefault()});
   sheet.addEventListener('click',e=>{if(e.target===sheet&&!locked)closeModal()});
   window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY || e.key===null) {try{syncState()}catch(error){reportError(error)}}});

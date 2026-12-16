@@ -354,6 +354,7 @@
     },
     {
       "id": "shoulder-press",
+      "muscleGroup": "어깨",
       "category": "machine",
       "inventoryGroup": "상체 밀기",
       "name": "숄더프레스",
@@ -812,6 +813,42 @@
         "treadmill-m990t",
         "treadmill-lt7xl"
       ]
+    },
+    {
+      "id": "dumbbell-shoulder-press",
+      "muscleGroup": "어깨",
+      "name": "덤벨 숄더프레스",
+      "category": "dumbbell",
+      "usesEquipmentId": "dumbbells",
+      "summary3Lines": {
+        "target": "상체 밀기"
+      },
+      "settingFields": [],
+      "alternativeIds": []
+    },
+    {
+      "id": "dumbbell-one-arm-row",
+      "muscleGroup": "등",
+      "name": "덤벨 원암 로우",
+      "category": "dumbbell",
+      "usesEquipmentId": "dumbbells",
+      "summary3Lines": {
+        "target": "상체 당기기"
+      },
+      "settingFields": [],
+      "alternativeIds": []
+    },
+    {
+      "id": "dumbbell-lateral-raise",
+      "muscleGroup": "어깨",
+      "name": "덤벨 레터럴 레이즈",
+      "category": "dumbbell",
+      "usesEquipmentId": "dumbbells",
+      "summary3Lines": {
+        "target": "상체 밀기"
+      },
+      "settingFields": [],
+      "alternativeIds": []
     }
   ]
 }

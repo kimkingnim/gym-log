@@ -1,4 +1,4 @@
-import { dailyRoutine } from './routines.js';
+import { dailyRoutine, routineStyle } from './routines.js';
 
 const DIFFICULTIES = { light: '가벼움', moderate: '적당함', heavy: '무거움' };
 const CATEGORIES = { machine: '머신', cardio: '유산소', dumbbell: '덤벨', accessory: '소도구' };
@@ -63,7 +63,7 @@ export function startWorkout(mode, ctx) {
   const now = new Date().toISOString();
   const items = [...routine.weightEquipmentIds, routine.cardioEquipmentId].map(id => createItem(ctx, id, mode));
   ctx.state.activeSession = {
-    id: `session_${crypto.randomUUID()}`, date, mode,
+    id: `session_${crypto.randomUUID()}`, date, mode, routineStyle: routineStyle(ctx),
     startedAt: now, lastUpdatedAt: now, items
   };
   ctx.save();
@@ -128,6 +128,7 @@ function finish(ctx, stale = false) {
       id: session.id, date: session.date, mode: session.mode, startedAt: session.startedAt,
       finishedAt: stale ? session.lastUpdatedAt : new Date().toISOString(), status: 'completed', items
     };
+    if (session.routineStyle) entry.routineStyle = session.routineStyle;
     ctx.state.workoutHistory.push(entry);
     ctx.state.restDays = ctx.state.restDays.filter(date => date !== session.date);
     ctx.ui.summaryId = entry.id;
@@ -279,7 +280,7 @@ function renderDetail(ctx) {
       <h1 class="page-heading">${ctx.esc(info.name)}</h1>
       <p class="wk-screen-status" data-screen-wake-status hidden></p>
       ${previous ? `<p class="muted">지난번 · ${lastSummary(previous)}</p>` : ''}
-      ${info.alternativeIds?.length ? `<button class="wk-link" data-action="wk-replace">${ctx.icon('repeat', 15)} 다른 ${item.type === 'cardio' ? '유산소' : '기구'}로 바꾸기</button>` : ''}
+      ${session.routineStyle !== 'custom' && info.alternativeIds?.length ? `<button class="wk-link" data-action="wk-replace">${ctx.icon('repeat', 15)} 다른 ${item.type === 'cardio' ? '유산소' : '기구'}로 바꾸기</button>` : ''}
     </header>
     ${renderGuide(ctx, info)}${renderMachineSettings(ctx, info)}
     ${item.type === 'weight' ? `<details class="wk-beginner panel"><summary>첫 무게 찾기 가이드</summary><p>${ctx.esc(info.beginnerWeightGuide || '이 기구의 시작 방법은 현장 안내를 확인하세요.')}</p></details>` : ''}
@@ -376,11 +377,14 @@ function handleSessionAction(action, el, ctx) {
   switch (action) {
     case 'wk-posture': showPosture(ctx, info); return;
     case 'wk-replace':
+      if (session.routineStyle === 'custom') return;
       ctx.modal(`다른 ${item.type === 'cardio' ? '유산소' : '기구'}로 바꾸기`, `
         ${countEntries([item]) ? '<p class="wk-dialog-note">이미 완료한 기록은 목록에 보관해요.</p>' : ''}
         <div class="wk-replacements">${info.alternativeIds.filter(id => Object.hasOwn(ctx.catalog, id)).map(id => `<button class="button secondary" data-action="wk-use" data-id="${ctx.esc(id)}">${ctx.esc(equip(ctx, id).name)} ${ctx.icon('chevron-right', 16)}</button>`).join('')}</div>`);
       return;
-    case 'wk-use': replaceItem(ctx, index, el.dataset.id); return;
+    case 'wk-use':
+      if (session.routineStyle !== 'custom') replaceItem(ctx, index, el.dataset.id);
+      return;
     case 'wk-setting': {
       if (!info.settingFields.some(f => f.key === field)) return;
       const settings = ctx.state.userSettings.machineSettings;

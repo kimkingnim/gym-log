@@ -50,22 +50,22 @@
       "cardio": "treadmill-lt7xl"
     },
     {
-      "standard": ["leg-press-45", "lat-pulldown", "shoulder-press", "arm-curl"],
+      "standard": ["leg-press-45", "lat-pulldown", "dumbbell-shoulder-press", "arm-curl"],
       "short_combo": ["leg-curl", "plate-chest-press-a"],
       "cardio": "recumbent-bike"
     },
     {
-      "standard": ["leg-curl", "seated-row", "plate-chest-press-b", "leg-extension"],
+      "standard": ["leg-curl", "dumbbell-one-arm-row", "plate-chest-press-b", "leg-extension"],
       "short_combo": ["leg-press-45", "seated-row"],
       "cardio": "stair-climber-m650sd"
     },
     {
       "standard": ["leg-press", "lat-pulldown", "chest-press", "abdominal-machine"],
-      "short_combo": ["leg-press", "shoulder-press"],
+      "short_combo": ["leg-press", "dumbbell-shoulder-press"],
       "cardio": "lexco-stair-climber"
     },
     {
-      "standard": ["leg-press-45", "seated-row", "shoulder-press", "hip-adduction"],
+      "standard": ["leg-press-45", "seated-row", "chest-press", "dumbbell-lateral-raise"],
       "short_combo": ["lat-pulldown", "chest-press"],
       "cardio": "elliptical-m770e"
     }
