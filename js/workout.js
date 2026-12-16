@@ -1,3 +1,4 @@
+import { showEquipmentGuide } from './equipment-guide.js';
 import { dailyRoutine, routineStyle } from './routines.js';
 
 const DIFFICULTIES = { light: '가벼움', moderate: '적당함', heavy: '무거움' };
@@ -220,7 +221,7 @@ function stepper(ctx, value, options) {
 function renderGuide(ctx, info) {
   const lines = info.summary3Lines || {};
   return `<section class="panel wk-guide">
-    <div class="wk-section-top"><h2 class="section-title">기구 안내</h2><button class="wk-link" data-action="wk-posture">자세 보기 ${ctx.icon('chevron-right', 14)}</button></div>
+    <div class="wk-section-top"><h2 class="section-title">기구 안내</h2><button class="wk-link" data-action="wk-posture">사용법 보기 ${ctx.icon('chevron-right', 14)}</button></div>
     <dl class="wk-guide-lines">${[['대상 부위', 'target'], ['세팅', 'setup'], ['자세', 'form']].map(([label, key]) => `<div><dt>${label}</dt><dd>${ctx.esc(lines[key] || '확인 필요')}</dd></div>`).join('')}</dl>
   </section>`;
 }
@@ -315,21 +316,6 @@ export function renderWorkout(ctx) {
   return ctx.ui.workoutView === 'detail' ? renderDetail(ctx) : renderList(ctx);
 }
 
-function showPosture(ctx, info) {
-  let image = '', link = '';
-  try {
-    if (info.illustrationUrl) {
-      const url = new URL(info.illustrationUrl, document.baseURI);
-      if (url.protocol === 'https:' || url.origin === location.origin) image = `<img class="wk-illustration" src="${ctx.esc(url.href)}" alt="${ctx.esc(info.name)} 자세 일러스트">`;
-    }
-    if (info.officialSourceUrl) {
-      const url = new URL(info.officialSourceUrl);
-      if (url.protocol === 'https:') link = `<a class="button secondary wk-full" href="${ctx.esc(url.href)}" target="_blank" rel="noopener noreferrer">공식 사용 안내 열기 ↗</a>`;
-    }
-  } catch { /* The catalog can contain unconfirmed links. */ }
-  ctx.modal(`${info.name} 자세 보기`, `${image}${link || '<p class="wk-dialog-note">공식 사용 안내 · 확인 필요</p>'}${!image ? '<p class="muted">이 기구의 자세 일러스트는 확인 필요 상태예요.</p>' : ''}`);
-}
-
 function replaceItem(ctx, index, nextId) {
   const session = ctx.state.activeSession;
   const current = session.items[index];
@@ -375,7 +361,7 @@ function handleSessionAction(action, el, ctx) {
   const field = el.dataset.field;
   const direction = Number(el.dataset.direction);
   switch (action) {
-    case 'wk-posture': showPosture(ctx, info); return;
+    case 'wk-posture': showEquipmentGuide(ctx, info); return;
     case 'wk-replace':
       if (session.routineStyle === 'custom') return;
       ctx.modal(`다른 ${item.type === 'cardio' ? '유산소' : '기구'}로 바꾸기`, `

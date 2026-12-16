@@ -1,3 +1,4 @@
+import { showEquipmentGuide } from "./equipment-guide.js";
 import { screenWakeLockSupported } from "./workout-screen.js";
 import { exportSnapshot, normalizeImport } from "./store.js";
 
@@ -111,6 +112,7 @@ function equipmentList(ctx, equipment) {
         : "";
       return `<div class="settings-catalog-item">
         <strong>${ctx.esc(item.name)}</strong>
+        ${item.usageGuide ? `<button type="button" class="settings-guide-button" data-action="settings-equipment-guide" data-id="${ctx.esc(item.id)}" aria-label="${ctx.esc(item.name)} 사용법 보기">사용법 ${ctx.icon("chevron-right", 14)}</button>` : ""}
         <div class="settings-catalog-details">
           ${specifications.length ? `<span>${ctx.esc(specifications.join(" · "))}</span>` : ""}
           ${weights ? `<span>${ctx.esc(weights)}</span>` : ""}
@@ -171,7 +173,7 @@ export function renderSettings(ctx) {
         ${ctx.ui.settingsEquipment ? equipmentList(ctx, equipment) : ""}
       </section>
     </div>
-    <p class="settings-version">앱 버전 v1.5</p>
+    <p class="settings-version">앱 버전 v1.6</p>
   </div>`;
 }
 
@@ -339,6 +341,11 @@ export function handleSettings(action, el, ctx) {
       ctx.save();
       ctx.render();
       break;
+    case "settings-equipment-guide": {
+      const item = ctx.catalog[el.dataset.id];
+      if (item?.usageGuide) showEquipmentGuide(ctx, item);
+      break;
+    }
     case "settings-equipment":
       ctx.ui.settingsEquipment = !ctx.ui.settingsEquipment;
       ctx.render();

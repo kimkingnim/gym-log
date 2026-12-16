@@ -56,3 +56,17 @@
   gap: 3px;
   width: 100%;
 }
+
+.settings-guide-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: .79rem;
+  font-weight: 650;
+}

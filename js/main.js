@@ -183,6 +183,7 @@ async function boot() {
   const json = async url=>{const r=await fetch(url);if(!r.ok)throw new Error('앱 데이터를 열 수 없습니다. 연결 후 다시 시도해 주세요.');return r.json()};
   const [equipment,routines] = await Promise.all([json('./data/equipment.json'),json('./data/routines.json')]);
   ctx.catalog = Object.fromEntries(equipment.items.map(item=>[item.id,item]));
+  ctx.guideReferences = equipment.guideReferences;
   ctx.modes = routines.modes;
   ctx.dailyRotation = routines.dailyRotation;
   ctx.state = loadState();

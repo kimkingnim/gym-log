@@ -12,9 +12,21 @@
       "alternativeIds": [],
       "quantity": 2,
       "summary3Lines": {
-        "target": "소도구"
+        "target": "균형·코어",
+        "setup": "공에 손상이나 공기 부족이 없는지 살피고 미끄럽지 않은 곳에 놓아요.",
+        "form": "앉은 자세에서 발을 바닥에 고정해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "공이 굴러가도 위험하지 않도록 주변 기구와 거리를 두고, 필요하면 벽 가까이에서 시작해요.",
+          "공 가운데에 천천히 앉아 양발을 어깨너비로 딛고 몸통을 안정적으로 유지해요."
+        ],
+        "cautions": [
+          "공 위에 서거나 뛰어오르지 않아요. 균형을 잃으면 발로 지면을 짚고 내려와요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "foam-roller",
@@ -23,9 +35,9 @@
       "manufacturer": null,
       "modelName": null,
       "summary3Lines": {
-        "target": "소도구 · 회복 운동",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "근육 이완",
+        "setup": "매트에서 뼈나 관절을 피해 근육 부위에 대요.",
+        "form": "버틸 수 있는 압력으로 짧게 굴려요."
       },
       "settingFields": [],
       "beginnerWeightGuide": "사용 전에 현장 안내를 확인하세요.",
@@ -35,7 +47,17 @@
       "sourceStatus": "확인 필요",
       "alternativeIds": [],
       "inventoryGroup": "회복·이완",
-      "quantity": 2
+      "quantity": 2,
+      "usageGuide": {
+        "steps": [
+          "손이나 반대쪽 다리로 몸을 받쳐 폼롤러에 실리는 체중을 조절해요.",
+          "허벅지나 종아리처럼 근육이 넓은 곳 위를 천천히 굴려요."
+        ],
+        "cautions": [
+          "무릎뼈나 허리뼈를 직접 누르지 않아요. 날카로운 통증이나 저림이 생기면 멈춰요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "elliptical-m770e",
@@ -54,9 +76,22 @@
       ],
       "quantity": 4,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "전신 유산소",
+        "setup": "고정 손잡이를 잡고 페달 한쪽부터 올라가요.",
+        "form": "발을 페달에 붙이고 부드럽게 움직여요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "페달이 움직일 수 있으니 고정 손잡이를 잡아 몸을 지지하면서 올라가요.",
+          "낮은 저항에서 시작해 발바닥을 페달에 안정적으로 두고 시선을 앞으로 향해요.",
+          "움직이는 손잡이는 페달 움직임에 익숙해진 뒤 잡아요."
+        ],
+        "cautions": [
+          "몸을 손잡이에 기대지 않아요. 내려오기 전 페달과 손잡이가 멈췄는지 확인해요."
+        ],
+        "reference": "elliptical"
+      }
     },
     {
       "id": "upright-bike",
@@ -75,9 +110,22 @@
       ],
       "quantity": 2,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "유산소 · 하체",
+        "setup": "페달이 가장 낮을 때 무릎이 살짝 굽도록 안장을 맞춰요.",
+        "form": "골반을 흔들지 않고 페달을 돌려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "정지한 상태에서 안장 높이를 맞추고 조절 핀이 잠겼는지 확인해요.",
+          "발이 페달에서 미끄러지지 않게 놓고, 발끈이 있으면 발을 편하게 고정해요.",
+          "낮은 저항에서 앉은 자세로 페달을 돌리고, 내려오기 전에 페달을 멈춰요."
+        ],
+        "cautions": [
+          "페달을 밟을 때 무릎이 완전히 펴지거나 골반이 좌우로 흔들리면 안장을 다시 맞춰요."
+        ],
+        "reference": "bike"
+      }
     },
     {
       "id": "recumbent-bike",
@@ -96,9 +144,21 @@
       ],
       "quantity": 5,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "유산소 · 하체",
+        "setup": "가장 멀리 뻗은 발의 무릎이 살짝 굽도록 좌석을 맞춰요.",
+        "form": "등을 등받이에 대고 천천히 페달을 돌려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "페달을 멈춘 상태에서 좌석을 앞뒤로 움직이고 잠금이 걸렸는지 확인해요.",
+          "등을 기대고 낮은 저항에서 양발로 원을 그리듯 페달을 돌려요."
+        ],
+        "cautions": [
+          "발끝만으로 페달을 밀거나 무릎이 잠길 만큼 멀리 앉지 않아요. 페달이 멈춘 후 내려와요."
+        ],
+        "reference": "recumbent"
+      }
     },
     {
       "id": "stair-climber-m650sd",
@@ -117,9 +177,23 @@
       ],
       "quantity": 1,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "유산소 · 허벅지와 엉덩이",
+        "setup": "손잡이와 정지 버튼을 확인해요.",
+        "form": "낮은 단계에서 한 칸씩 올라가요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "계단이 멈춘 상태에서 손잡이를 잡고 올라가요.",
+          "낮은 단계로 시작해 발바닥을 계단에 충분히 올리고 일정하게 디뎌요.",
+          "정지한 뒤 계단이 완전히 멈추면 손잡이를 잡고 내려와요."
+        ],
+        "cautions": [
+          "옆으로 돌거나 계단을 건너뛰지 않아요.",
+          "몸을 손잡이에 매달지 말고 균형을 잡기 어려우면 속도를 낮춰요."
+        ],
+        "reference": "stairs"
+      }
     },
     {
       "id": "fixed-straight-barbell",
@@ -138,9 +212,21 @@
       ],
       "weightListStatus": "추정",
       "summary3Lines": {
-        "target": "프리웨이트"
+        "target": "프리웨이트 · 운동에 따라 다름",
+        "setup": "양 끝의 중량 표시와 사용할 공간을 확인해요.",
+        "form": "양손 간격을 맞추고 움직임을 제어해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "바의 가운데를 기준으로 양손을 같은 간격에 놓고, 정한 운동 자세에 맞춰 움직여요.",
+          "바를 집거나 내려놓을 때 발을 거치대 가까이에 두고 무게를 천천히 옮겨요."
+        ],
+        "cautions": [
+          "바를 바닥에 떨어뜨리거나 거치대에 한쪽만 걸쳐두지 않아요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "fixed-ez-bar",
@@ -159,9 +245,21 @@
       ],
       "weightListStatus": "추정",
       "summary3Lines": {
-        "target": "프리웨이트"
+        "target": "프리웨이트 · 팔",
+        "setup": "컬을 할 때 손목이 편한 굽은 부분을 양쪽 같은 위치에서 잡아요.",
+        "form": "팔꿈치를 몸 가까이 두고 들어 올려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "바를 들어 올리기 전 양쪽 손 간격이 대칭인지 확인해요.",
+          "컬을 할 때 몸통을 고정하고 팔꿈치를 굽혀 바를 들어 올린 뒤 천천히 내려요."
+        ],
+        "cautions": [
+          "상체를 뒤로 젖혀 반동을 만들거나 손목을 뒤로 크게 꺾지 않아요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "dumbbells",
@@ -191,9 +289,21 @@
       ],
       "unitsPerWeight": 2,
       "summary3Lines": {
-        "target": "프리웨이트"
+        "target": "프리웨이트 · 운동에 따라 다름",
+        "setup": "양손에 쓰는 경우 무게가 같은지 먼저 확인해요.",
+        "form": "가볍게 자세를 익힌 뒤 천천히 반복해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "운동이 가능한 공간을 확보하고 덤벨 손잡이 가운데를 잡아요.",
+          "한 손 운동은 좌우를 번갈아 기록하고, 두 손 운동은 양쪽 움직임을 고르게 맞춰요."
+        ],
+        "cautions": [
+          "세트가 끝나면 발등에 떨어지지 않게 천천히 내려놓고 거치대로 돌려놓아요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "arm-curl",
@@ -204,9 +314,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "팔"
+        "target": "이두",
+        "setup": "팔꿈치가 회전축 가까이에 오도록 앉고 위팔을 패드에 대요.",
+        "form": "팔꿈치를 굽혀 손잡이를 올려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "위팔을 패드에 붙이고 손목을 편한 각도로 곧게 유지해요.",
+          "위팔 위치를 유지하며 손잡이를 끌어올리고, 팔꿈치가 과하게 펴지기 전에 천천히 돌아와요."
+        ],
+        "cautions": [
+          "어깨를 들거나 몸으로 당기지 않아요. 패드에 팔을 대기 어렵다면 좌석을 다시 맞춰요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "hip-adduction",
@@ -217,9 +339,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "하체"
+        "target": "허벅지 안쪽",
+        "setup": "허벅지 안쪽에 패드가 닿고 시작 자세가 편한지 확인해요.",
+        "form": "다리를 모은 뒤 천천히 벌려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "등을 기대고, 무리 없이 벌릴 수 있는 위치에서 시작해요.",
+          "골반을 고정하고 양 허벅지를 안쪽으로 모은 뒤 천천히 원위치로 돌아와요."
+        ],
+        "cautions": [
+          "사타구니가 당길 정도로 시작 폭을 크게 벌리거나 무게판을 쿵 떨어뜨리지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "leg-extension",
@@ -228,9 +362,9 @@
       "manufacturer": "MOTUS",
       "modelName": null,
       "summary3Lines": {
-        "target": "허벅지 앞쪽 · 무릎 펴기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "허벅지 앞쪽",
+        "setup": "무릎을 회전축에 맞추고 패드를 발목 바로 위에 둬요.",
+        "form": "정강이를 들어 올린 뒤 천천히 내려요."
       },
       "settingFields": [
         {
@@ -253,7 +387,17 @@
       ],
       "weightStepKg": 5,
       "fineWeightStepKg": 2.5,
-      "inventoryGroup": "하체"
+      "inventoryGroup": "하체",
+      "usageGuide": {
+        "steps": [
+          "등과 엉덩이를 등받이와 좌석에 붙이고 패드가 정강이 아래쪽에 닿게 맞춰요.",
+          "허벅지를 좌석에 둔 채 무릎을 펴고, 끝에서 튕기지 않게 조절하며 내려요."
+        ],
+        "cautions": [
+          "엉덩이를 들거나 무릎을 세게 잠그지 않아요. 불편하면 범위나 무게를 줄여요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "leg-curl",
@@ -264,9 +408,22 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "하체"
+        "target": "허벅지 뒤쪽",
+        "setup": "무릎을 회전축 가까이에 맞추고 롤러 위치를 확인해요.",
+        "form": "허벅지를 고정하고 무릎만 굽혀요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "롤러가 발목 위쪽에 닿도록 하고 좌식형은 허벅지 패드도 맞춰요.",
+          "앉은형은 등과 골반을 좌석에, 엎드린형은 골반을 벤치에 댄 채 발뒤꿈치를 당겨요.",
+          "무릎을 펴는 쪽으로 천천히 돌아와요."
+        ],
+        "cautions": [
+          "골반을 들어 올리거나 허리를 꺾어 무게를 움직이지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "lat-pulldown",
@@ -275,9 +432,9 @@
       "manufacturer": "MOTUS",
       "modelName": null,
       "summary3Lines": {
-        "target": "등 · 당기기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "등 · 광배근",
+        "setup": "허벅지 패드가 다리를 안정적으로 잡도록 맞춰요.",
+        "form": "팔꿈치를 아래로 내리며 바를 가슴 앞으로 당겨요."
       },
       "settingFields": [
         {
@@ -295,7 +452,18 @@
       ],
       "weightStepKg": 5,
       "fineWeightStepKg": 2.5,
-      "inventoryGroup": "상체 당기기"
+      "inventoryGroup": "상체 당기기",
+      "usageGuide": {
+        "steps": [
+          "발을 바닥에 두고 패드 아래 허벅지를 고정해요.",
+          "손목을 편하게 두고 팔꿈치를 몸 옆 아래로 내리며 바를 가슴 위쪽 방향으로 당겨요.",
+          "상체 각도를 유지하며 바가 천천히 올라가게 해요."
+        ],
+        "cautions": [
+          "목 뒤로 당기거나 몸통을 크게 뒤로 젖혀 반동을 쓰지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "leg-press",
@@ -304,9 +472,9 @@
       "manufacturer": "MOTUS",
       "modelName": null,
       "summary3Lines": {
-        "target": "하체 · 밀기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "허벅지·엉덩이",
+        "setup": "등과 엉덩이를 붙일 수 있도록 좌석을 조절해요.",
+        "form": "발바닥으로 발판을 밀고 천천히 돌아와요."
       },
       "settingFields": [
         {
@@ -324,7 +492,17 @@
       ],
       "weightStepKg": 5,
       "fineWeightStepKg": 2.5,
-      "inventoryGroup": "하체"
+      "inventoryGroup": "하체",
+      "usageGuide": {
+        "steps": [
+          "양발을 발판에 충분히 올리고 무릎이 발끝 방향으로 움직이게 해요.",
+          "발뒤꿈치를 붙인 채 밀어요. 내려올 때는 골반이 말리거나 허리가 들리기 전까지 움직여요."
+        ],
+        "cautions": [
+          "무릎을 세게 잠그거나 무릎이 발 안쪽으로 무너지게 두지 않아요."
+        ],
+        "reference": "legPress"
+      }
     },
     {
       "id": "pec-deck",
@@ -335,9 +513,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "가슴",
+        "setup": "손잡이나 팔 받침이 가슴 높이에서 편하게 닿도록 맞춰요.",
+        "form": "가슴 앞에서 팔을 모으고 천천히 벌려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "등을 기대고 팔꿈치는 약간 굽히거나 기종에 맞게 팔꿈치 패드에 대요.",
+          "팔을 둥글게 안는 느낌으로 모은 뒤 어깨가 편한 범위까지만 되돌려요."
+        ],
+        "cautions": [
+          "가슴을 더 늘리려고 팔을 무리하게 몸 뒤로 보내거나 어깨를 으쓱하지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "abdominal-machine",
@@ -348,9 +538,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "코어"
+        "target": "복근",
+        "setup": "엉덩이를 고정하고 손잡이나 상체 패드에 편하게 닿도록 조절해요.",
+        "form": "숨을 내쉬며 갈비뼈를 골반 쪽으로 가까이해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "기구의 손잡이 또는 상체 패드 위치를 확인한 뒤 발과 엉덩이를 안정적으로 둬요.",
+          "팔이 아니라 몸통을 작게 말아 움직이고 천천히 시작 위치로 돌아와요."
+        ],
+        "cautions": [
+          "턱을 가슴으로 억지로 누르거나 손으로 목을 당기지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "shoulder-press",
@@ -362,9 +564,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "어깨·삼두",
+        "setup": "손잡이가 어깨 높이에서 편하게 시작하도록 좌석을 맞춰요.",
+        "form": "등을 대고 손잡이를 위로 밀어요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "발을 바닥에 딛고 등받이에 몸을 대요.",
+          "손목을 팔꿈치 위에 가깝게 두고 손잡이를 위로 민 뒤 어깨가 편한 지점까지 천천히 내려요."
+        ],
+        "cautions": [
+          "더 밀기 위해 허리를 과하게 젖히지 않아요. 어깨가 찝히면 내려오는 범위를 줄여요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "chest-press",
@@ -373,9 +587,9 @@
       "manufacturer": "MOTUS",
       "modelName": null,
       "summary3Lines": {
-        "target": "가슴 · 밀기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "가슴·삼두",
+        "setup": "손잡이가 가슴 가운데 높이에 오도록 좌석을 맞춰요.",
+        "form": "등을 붙이고 앞쪽으로 밀어요."
       },
       "settingFields": [
         {
@@ -394,7 +608,17 @@
       ],
       "weightStepKg": 5,
       "fineWeightStepKg": 2.5,
-      "inventoryGroup": "상체 밀기"
+      "inventoryGroup": "상체 밀기",
+      "usageGuide": {
+        "steps": [
+          "발을 단단히 딛고 등과 골반을 등받이에 안정적으로 대요.",
+          "손목을 꺾지 않고 손잡이를 앞쪽으로 밀었다가 어깨가 편한 위치까지 천천히 되돌려요."
+        ],
+        "cautions": [
+          "팔꿈치를 어깨선 위로 억지로 벌리거나 손잡이를 너무 뒤로 보내지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "total-thigh",
@@ -405,9 +629,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "하체"
+        "target": "하체 · 기구 안내판 참조",
+        "setup": "안내판에서 운동 방향과 패드 위치를 먼저 확인해요.",
+        "form": "표시된 방향으로만 작게 움직여요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "안내판의 그림에서 발판 사용 여부, 팔 손잡이와 다리 패드 위치를 확인해요.",
+          "몸을 안정적으로 지탱할 수 있는 상태에서 가벼운 저항으로 움직이는 방향을 익혀요."
+        ],
+        "cautions": [
+          "안내판으로 운동 방향과 조절법을 확인하기 어려우면 트레이너에게 시범을 요청해요."
+        ],
+        "check": "Total Thigh라는 이름만으로 개별 기구의 구조와 운동 방향을 확정하기 어려워요."
+      }
     },
     {
       "id": "belt-vibration-massager",
@@ -419,9 +655,22 @@
       "alternativeIds": [],
       "quantity": 3,
       "summary3Lines": {
-        "target": "회복·이완"
+        "target": "근육 이완용",
+        "setup": "벨트 손상 여부와 정지 스위치 위치를 확인해요.",
+        "form": "기구 안내판이 허용하는 부위와 강도로 사용해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "기구를 끈 상태에서 안내판에 표시된 방법으로 벨트와 위치를 맞춰요.",
+          "발을 안정적으로 딛고 가장 낮은 강도부터 시작한 뒤, 벨트를 빼기 전에 작동을 멈춰요."
+        ],
+        "cautions": [
+          "목이나 관절에 걸지 않아요. 아프거나 저리면 즉시 멈춰요.",
+          "벨트 고정법이나 허용 부위가 확인되지 않으면 직원에게 확인해요."
+        ],
+        "check": "정확한 모델과 제조사 지침을 확인하기 전에는 작동 방식이나 사용 시간을 단정할 수 없어요."
+      }
     },
     {
       "id": "seated-row",
@@ -430,9 +679,9 @@
       "manufacturer": "MOTUS",
       "modelName": null,
       "summary3Lines": {
-        "target": "등 · 당기기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "등 · 광배근과 등 가운데",
+        "setup": "발을 받침에 두고 몸을 크게 숙이지 않아도 손잡이가 닿게 맞춰요.",
+        "form": "팔꿈치를 뒤로 보내며 손잡이를 몸통 쪽으로 당겨요."
       },
       "settingFields": [
         {
@@ -450,7 +699,17 @@
       ],
       "weightStepKg": 5,
       "fineWeightStepKg": 2.5,
-      "inventoryGroup": "상체 당기기"
+      "inventoryGroup": "상체 당기기",
+      "usageGuide": {
+        "steps": [
+          "발을 고정하고 가슴 패드가 있는 기종은 상체를 패드에 가볍게 대요.",
+          "어깨를 으쓱하지 않고 손잡이를 복부 방향으로 당겼다가 팔을 천천히 뻗어요."
+        ],
+        "cautions": [
+          "허리를 굽혔다 펴거나 몸통을 뒤로 젖혀 반동을 만들지 않아요."
+        ],
+        "reference": "strength"
+      }
     },
     {
       "id": "lexco-stair-climber",
@@ -469,9 +728,23 @@
       ],
       "quantity": 2,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "유산소 · 허벅지와 엉덩이",
+        "setup": "손잡이와 정지 버튼을 확인해요.",
+        "form": "낮은 단계에서 한 칸씩 올라가요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "계단이 멈춘 상태에서 손잡이를 잡고 올라가요.",
+          "낮은 단계로 시작해 발바닥을 계단에 충분히 올리고 일정하게 디뎌요.",
+          "정지한 뒤 계단이 완전히 멈추면 손잡이를 잡고 내려와요."
+        ],
+        "cautions": [
+          "옆으로 돌거나 계단을 건너뛰지 않아요.",
+          "몸을 손잡이에 매달지 말고 균형을 잡기 어려우면 속도를 낮춰요."
+        ],
+        "reference": "stairs"
+      }
     },
     {
       "id": "treadmill-m990t",
@@ -490,9 +763,23 @@
       ],
       "quantity": 3,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "걷기·달리기",
+        "setup": "정지 버튼과 안전 클립의 위치를 확인해요.",
+        "form": "낮은 속도에서 시작하고 앞을 봐요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "벨트가 멈춘 상태에서 올라가고, 안전 클립이 있으면 옷에 고정해요.",
+          "낮은 속도로 걷기 시작하고 균형이 잡힌 뒤 속도나 경사를 한 번에 조금씩 바꿔요.",
+          "마칠 때 감속한 뒤 벨트가 완전히 멈추면 내려와요."
+        ],
+        "cautions": [
+          "빠른 속도에서 옆으로 뛰어내리거나 몸을 돌리지 않아요.",
+          "어지럽거나 균형을 잃으면 손잡이를 잡고 정지 버튼이나 안전 클립을 써요."
+        ],
+        "reference": "treadmill"
+      }
     },
     {
       "id": "treadmill-lt7xl",
@@ -511,9 +798,23 @@
       ],
       "quantity": 10,
       "summary3Lines": {
-        "target": "유산소"
+        "target": "걷기·달리기",
+        "setup": "정지 버튼과 안전 클립의 위치를 확인해요.",
+        "form": "낮은 속도에서 시작하고 앞을 봐요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "벨트가 멈춘 상태에서 올라가고, 안전 클립이 있으면 옷에 고정해요.",
+          "낮은 속도로 걷기 시작하고 균형이 잡힌 뒤 속도나 경사를 한 번에 조금씩 바꿔요.",
+          "마칠 때 감속한 뒤 벨트가 완전히 멈추면 내려와요."
+        ],
+        "cautions": [
+          "빠른 속도에서 옆으로 뛰어내리거나 몸을 돌리지 않아요.",
+          "어지럽거나 균형을 잃으면 손잡이를 잡고 정지 버튼이나 안전 클립을 써요."
+        ],
+        "reference": "treadmill"
+      }
     },
     {
       "id": "plate-chest-press-a",
@@ -527,9 +828,23 @@
         "plate-chest-press-b"
       ],
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "가슴 · 삼두",
+        "setup": "벤치에 누워 손잡이가 가슴 높이에서 편하게 닿는지 확인해요.",
+        "form": "양쪽 손잡이를 고르게 밀고 천천히 돌아와요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "원판을 끼우는 봉과 보관용 봉을 구분하고, 작동하는 양쪽 레버에는 같은 무게를 사용해요.",
+          "발을 바닥이나 기구 발 받침에 고정하고 벤치에 등을 안정적으로 대요.",
+          "손목을 곧게 두고 손잡이를 밀어요. 어깨가 불편하지 않은 범위에서 천천히 되돌려요."
+        ],
+        "cautions": [
+          "양쪽 레버가 받침에 돌아온 뒤 원판을 교체해요.",
+          "손잡이가 몸보다 너무 뒤로 가거나 출발이 어렵다면 가동범위와 시작 위치를 현장에서 확인해요."
+        ],
+        "reference": "plate"
+      }
     },
     {
       "id": "flat-barbell-bench-press",
@@ -540,9 +855,23 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "가슴·삼두",
+        "setup": "바 걸이 높이와 안전 받침을 확인하고 보조자를 확보해요.",
+        "form": "발을 단단히 딛고 가슴 방향으로 바를 내려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "바 아래에 눕고 양발을 딛고, 엄지가 바를 감싸도록 잡아요. 원판을 쓸 때는 양쪽 무게를 맞추고 잠금 장치를 사용해요.",
+          "바를 제어해 가슴 쪽으로 내리고 튕기지 않게 다시 밀어요.",
+          "바를 거치할 때 양쪽 거치대에 완전히 걸렸는지 확인한 다음 손을 놓아요."
+        ],
+        "cautions": [
+          "무거운 세트는 보조자를 확보하고, 안전 받침이 있으면 바가 몸을 누르기 전에 받치도록 빈 바로 시험해요.",
+          "바의 무게와 거치 구조는 빈 바 상태에서 확인해요."
+        ],
+        "reference": "rack"
+      }
     },
     {
       "id": "roman-chair",
@@ -553,9 +882,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "코어·후면"
+        "target": "엉덩이·허벅지 뒤쪽·등 하부",
+        "setup": "패드 위쪽을 골반 접히는 자리 아래에 맞추고 발을 고정해요.",
+        "form": "허리를 꺾기보다 엉덩이에서 접었다 펴요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "골반 앞쪽이 자유롭게 접히도록 몸을 받치고 발을 발판과 롤러에 고정해요.",
+          "등을 편안한 중립 자세로 유지한 채 상체를 숙였다가 몸통과 다리가 일직선이 되는 정도까지 올라와요."
+        ],
+        "cautions": [
+          "올라올 때 허리를 뒤로 과하게 젖히지 않아요. 익숙해지기 전에는 추가 하중 없이 먼저 확인해요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "plate-incline-press",
@@ -567,9 +908,22 @@
       "alternativeIds": [],
       "identification": "사진 기준 추정",
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "상체 밀기 · 인클라인형으로 추정",
+        "setup": "벤치 각도와 손잡이의 이동 방향을 확인해요.",
+        "form": "등을 지지한 상태에서 기구가 움직이는 방향으로 밀어요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "손잡이와 벤치 위치가 현장 안내판의 인클라인 프레스 그림과 일치하는지 확인해요.",
+          "일치하면 양발을 고정하고 등의 지지를 유지하며 손잡이를 비스듬히 밀었다가 천천히 되돌려요."
+        ],
+        "cautions": [
+          "어깨가 불편할 정도로 팔을 뒤로 보내거나 허리를 크게 꺾지 않아요."
+        ],
+        "reference": "plate",
+        "check": "사진에서 인클라인형으로 추정한 기구예요. 현장 이름표나 안내판에서 확인한 뒤 사용해요."
+      }
     },
     {
       "id": "plate-chest-press-b",
@@ -584,9 +938,23 @@
       ],
       "variant": "27번과 벤치 각도가 다름",
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "가슴 · 삼두",
+        "setup": "벤치에 누워 손잡이가 가슴 높이에서 편하게 닿는지 확인해요.",
+        "form": "양쪽 손잡이를 고르게 밀고 천천히 돌아와요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "원판을 끼우는 봉과 보관용 봉을 구분하고, 작동하는 양쪽 레버에는 같은 무게를 사용해요.",
+          "발을 바닥이나 기구 발 받침에 고정하고 벤치에 등을 안정적으로 대요.",
+          "손목을 곧게 두고 손잡이를 밀어요. 어깨가 불편하지 않은 범위에서 천천히 되돌려요."
+        ],
+        "cautions": [
+          "양쪽 레버가 받침에 돌아온 뒤 원판을 교체해요.",
+          "손잡이가 몸보다 너무 뒤로 가거나 출발이 어렵다면 가동범위와 시작 위치를 현장에서 확인해요."
+        ],
+        "reference": "plate"
+      }
     },
     {
       "id": "smith-machine",
@@ -597,9 +965,23 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "복합 기구"
+        "target": "전신 · 운동에 따라 다름",
+        "setup": "빈 바 상태에서 걸쇠와 안전 스토퍼를 먼저 확인해요.",
+        "form": "선택한 운동의 경로와 바의 레일이 맞는지 확인해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "운동할 높이에 바를 걸고, 가장 낮아지는 지점 바로 아래에서 안전 스토퍼가 받치도록 맞춰요.",
+          "무게를 얹기 전에 빈 바로 걸쇠를 풀고 다시 거는 동작과 스토퍼가 작동하는지 확인해요.",
+          "벤치를 쓰면 흔들리지 않게 중앙에 놓고, 세트가 끝나면 양쪽 걸쇠를 모두 걸어 놓아요."
+        ],
+        "cautions": [
+          "기종마다 바의 시작 저항과 걸쇠 방향이 달라요. 실제 기구에서 확인해요.",
+          "바 아래에서 걸쇠나 스토퍼를 조절하지 않아요."
+        ],
+        "reference": "smith"
+      }
     },
     {
       "id": "smith-machine-adjustable-bench",
@@ -610,9 +992,22 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "복합 기구"
+        "target": "전신 · 벤치 각도에 따라 가슴·어깨 등",
+        "setup": "벤치 각도 핀과 바의 안전 스토퍼를 둘 다 확인해요.",
+        "form": "빈 바로 벤치 위치와 바 경로를 맞춰요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "벤치를 원하는 위치에 놓고 등받이 조절 핀이 완전히 걸렸는지 확인해요.",
+          "빈 바를 움직여 몸이나 벤치와 간섭이 없는지 확인해요. 누워서 누르는 자세라면 바가 몸을 누르기 전에 안전 스토퍼에 걸리도록 맞춰요.",
+          "정한 운동을 천천히 마치고 양쪽 걸쇠에 바가 걸렸는지 확인해요."
+        ],
+        "cautions": [
+          "바 밑에서 벤치를 이동하거나 각도를 조절하지 않아요."
+        ],
+        "reference": "smith"
+      }
     },
     {
       "id": "squat-rack",
@@ -623,9 +1018,22 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "복합 기구"
+        "target": "바벨 스쿼트 등",
+        "setup": "바 걸이는 어깨보다 조금 낮게, 안전 받침은 최저 지점 바로 아래에 맞춰요.",
+        "form": "발을 안정적으로 딛고 바를 제어해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "빈 바로 걸이 높이와 안전 받침 높이를 시험해요. 원판을 쓰면 양쪽을 맞추고 클립을 끼워요.",
+          "바를 든 뒤 필요한 만큼만 뒤로 물러나고, 발을 바닥에 둔 채 엉덩이와 무릎을 굽혔다 펴요.",
+          "양쪽 걸이에 바가 완전히 얹힌 뒤 빠져나와요."
+        ],
+        "cautions": [
+          "안전 받침이 없거나 높이를 맞출 수 없다면 무거운 세트를 진행하지 않아요."
+        ],
+        "reference": "rack"
+      }
     },
     {
       "id": "leg-press-45",
@@ -638,9 +1046,23 @@
         "leg-press"
       ],
       "summary3Lines": {
-        "target": "하체"
+        "target": "허벅지·엉덩이",
+        "setup": "양쪽 원판과 썰매 잠금 장치의 위치를 먼저 확인해요.",
+        "form": "발판을 밀고 골반이 뜨기 전까지 천천히 내려요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "빈 썰매 상태에서 잠금 장치를 풀고 거는 방법을 직원이나 안내판을 통해 익혀요. 빈 썰매도 무게가 있어요.",
+          "등과 엉덩이를 대고 발을 발판에 둔 뒤 썰매를 제어하며 밀고 내려요.",
+          "세트가 끝나면 안전 잠금을 걸어 썰매가 받침에 안착한 뒤에만 발을 뗍니다."
+        ],
+        "cautions": [
+          "발을 올려두기 전에 잠금을 풀거나, 안전 잠금이 걸리기 전에 몸을 일으키지 않아요.",
+          "원판은 썰매가 잠긴 상태에서 양쪽 같은 무게로 바꿔요."
+        ],
+        "reference": "plate"
+      }
     },
     {
       "id": "pull-up-dip-station",
@@ -651,9 +1073,22 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "복합 기구"
+        "target": "등·팔 / 가슴·삼두 / 코어",
+        "setup": "운동에 맞는 바 또는 팔꿈치 패드를 고르고 발판에 안정적으로 올라가요.",
+        "form": "몸을 흔들지 않고 천천히 반복해요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "턱걸이는 윗바를 잡고 팔꿈치를 아래로 당겨 몸을 올려요.",
+          "딥스는 평행 손잡이를 잡고 어깨가 편한 범위에서 팔꿈치를 굽혔다 펴요.",
+          "무릎 들기는 팔꿈치 패드와 등받이에 몸을 대고 몸통이 흔들리지 않게 해요."
+        ],
+        "cautions": [
+          "손을 놓기 전에 발판을 짚어요. 깊은 딥스나 반동 동작 전에 해당 동작을 제어할 수 있는지 확인해요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "cable-crossover",
@@ -664,9 +1099,22 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "복합 기구"
+        "target": "가슴·등·팔 등 · 연결한 손잡이에 따라 다름",
+        "setup": "도르래 높이와 카라비너 잠금, 무게 핀을 확인해요.",
+        "form": "케이블이 당기는 방향을 버티고 천천히 돌아와요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "무게추를 내린 상태에서 손잡이를 연결하고 카라비너가 닫혔는지 확인해요.",
+          "가슴 플라이 예시에서는 양쪽 높이와 무게를 맞추고, 한 발을 앞으로 두어 몸을 안정시켜요.",
+          "팔꿈치를 살짝 굽힌 채 손잡이를 앞에서 모으고 어깨가 편한 범위로 천천히 벌려요."
+        ],
+        "cautions": [
+          "케이블이 팽팽할 때 높이나 손잡이를 조절하지 않아요. 손잡이를 놓기 전에 무게추를 내리고 멈춰요."
+        ],
+        "reference": "cable"
+      }
     },
     {
       "id": "sissy-squat-bench",
@@ -677,9 +1125,21 @@
       "modelName": null,
       "alternativeIds": [],
       "summary3Lines": {
-        "target": "하체"
+        "target": "허벅지 앞쪽",
+        "setup": "발판·발목 롤러·종아리 패드에 몸이 안정적으로 맞는지 확인해요.",
+        "form": "맨몸으로 얕게 시작하고 무릎을 천천히 굽혀요."
       },
-      "settingFields": []
+      "settingFields": [],
+      "usageGuide": {
+        "steps": [
+          "젖거나 미끄럽지 않은 바닥에서 기구가 움직이지 않는지 확인해요.",
+          "발을 고정한 뒤 몸을 지지할 수 있는 얕은 범위에서 천천히 내려갔다 올라와요."
+        ],
+        "cautions": [
+          "처음부터 깊게 내려가거나 추가 무게를 들지 않아요. 무릎 앞쪽에 통증이 생기면 중단해요."
+        ],
+        "check": "패드와 발 고정 순서는 기구 구조에 맞춰 현장 안내를 확인해요."
+      }
     },
     {
       "id": "treadmill",
@@ -688,9 +1148,9 @@
       "manufacturer": "확인 필요",
       "modelName": "확인 필요",
       "summary3Lines": {
-        "target": "유산소 · 걷기와 달리기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "걷기·달리기",
+        "setup": "정지 버튼과 안전 클립의 위치를 확인해요.",
+        "form": "낮은 속도에서 시작하고 앞을 봐요."
       },
       "settingFields": [],
       "beginnerWeightGuide": "처음에는 편안한 속도로 시작하고, 오늘의 컨디션에 맞춰 시간을 조절하세요.",
@@ -706,7 +1166,19 @@
         "lexco-stair-climber",
         "treadmill-m990t",
         "treadmill-lt7xl"
-      ]
+      ],
+      "usageGuide": {
+        "steps": [
+          "벨트가 멈춘 상태에서 올라가고, 안전 클립이 있으면 옷에 고정해요.",
+          "낮은 속도로 걷기 시작하고 균형이 잡힌 뒤 속도나 경사를 한 번에 조금씩 바꿔요.",
+          "마칠 때 감속한 뒤 벨트가 완전히 멈추면 내려와요."
+        ],
+        "cautions": [
+          "빠른 속도에서 옆으로 뛰어내리거나 몸을 돌리지 않아요.",
+          "어지럽거나 균형을 잃으면 손잡이를 잡고 정지 버튼이나 안전 클립을 써요."
+        ],
+        "reference": "treadmill"
+      }
     },
     {
       "id": "hack-squat",
@@ -715,9 +1187,9 @@
       "manufacturer": "확인 필요",
       "modelName": "확인 필요",
       "summary3Lines": {
-        "target": "하체 · 밀기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "허벅지·엉덩이",
+        "setup": "어깨 받침과 안전 걸쇠를 빈 상태에서 먼저 확인해요.",
+        "form": "등과 발을 고정하고 무릎을 발끝 방향으로 움직여요."
       },
       "settingFields": [],
       "beginnerWeightGuide": "핀 방식 기구는 가장 가벼운 핀부터 동작을 확인하세요. 편안한 자세로 반복할 수 있는지 확인하며 직접 한 칸씩 조절하세요. 조작 방법이 헷갈리면 직원에게 도움을 요청하세요.",
@@ -730,7 +1202,17 @@
         "leg-extension"
       ],
       "weightStepKg": 5,
-      "fineWeightStepKg": 2.5
+      "fineWeightStepKg": 2.5,
+      "usageGuide": {
+        "steps": [
+          "등과 어깨를 패드에 대고 발판에 양발을 충분히 올려요.",
+          "몸을 제어하면서 무릎을 굽혔다 펴고 마지막에는 안전 걸쇠를 걸어요."
+        ],
+        "cautions": [
+          "걸쇠가 걸렸는지 확인한 뒤 발판에서 내려와요. 통제할 수 있는 범위로 시작해요."
+        ],
+        "reference": "plate"
+      }
     },
     {
       "id": "dumbbell-bench-press",
@@ -739,9 +1221,9 @@
       "manufacturer": "확인 필요",
       "modelName": "확인 필요",
       "summary3Lines": {
-        "target": "가슴 · 밀기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "가슴·삼두",
+        "setup": "벤치와 발의 위치를 먼저 안정시키고 덤벨 두 개를 준비해요.",
+        "form": "손목을 곧게 잡고 가슴 위쪽으로 고르게 밀어요."
       },
       "settingFields": [],
       "beginnerWeightGuide": "가벼운 덤벨로 동작을 먼저 확인하세요. 자세가 안정적인 범위에서 직접 무게를 선택하세요.",
@@ -753,7 +1235,18 @@
         "chest-press"
       ],
       "weightStepKg": 1,
-      "fineWeightStepKg": 1
+      "fineWeightStepKg": 1,
+      "usageGuide": {
+        "steps": [
+          "벤치에 등을 대고 양발을 바닥에 둬요.",
+          "덤벨을 가슴 양옆에서 위로 밀고 팔꿈치를 조절해 편안한 범위까지 천천히 내려요.",
+          "세트를 끝낼 때 덤벨을 통제해 내려놓아요."
+        ],
+        "cautions": [
+          "덤벨을 가슴 위에서 부딪치거나 허리를 크게 젖히지 않아요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "stationary-bike",
@@ -762,9 +1255,9 @@
       "manufacturer": "확인 필요",
       "modelName": "확인 필요",
       "summary3Lines": {
-        "target": "유산소 · 페달 밟기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "유산소 · 하체",
+        "setup": "페달이 가장 낮을 때 무릎이 살짝 굽도록 안장을 맞춰요.",
+        "form": "골반을 흔들지 않고 페달을 돌려요."
       },
       "settingFields": [
         {
@@ -785,7 +1278,18 @@
         "lexco-stair-climber",
         "treadmill-m990t",
         "treadmill-lt7xl"
-      ]
+      ],
+      "usageGuide": {
+        "steps": [
+          "정지한 상태에서 안장 높이를 맞추고 조절 핀이 잠겼는지 확인해요.",
+          "발이 페달에서 미끄러지지 않게 놓고, 발끈이 있으면 발을 편하게 고정해요.",
+          "낮은 저항에서 앉은 자세로 페달을 돌리고, 내려오기 전에 페달을 멈춰요."
+        ],
+        "cautions": [
+          "페달을 밟을 때 무릎이 완전히 펴지거나 골반이 좌우로 흔들리면 안장을 다시 맞춰요."
+        ],
+        "reference": "bike"
+      }
     },
     {
       "id": "stepmill",
@@ -794,9 +1298,9 @@
       "manufacturer": "확인 필요",
       "modelName": "확인 필요",
       "summary3Lines": {
-        "target": "유산소 · 계단 오르기",
-        "setup": "이 모델의 조절 방법은 공식 자료 확인 필요",
-        "form": "자세 유의점은 공식 자료 확인 필요"
+        "target": "유산소 · 허벅지와 엉덩이",
+        "setup": "손잡이와 정지 버튼을 확인해요.",
+        "form": "낮은 단계에서 한 칸씩 올라가요."
       },
       "settingFields": [],
       "beginnerWeightGuide": "처음에는 편안한 속도로 시작하고, 오늘의 컨디션에 맞춰 시간을 조절하세요.",
@@ -812,7 +1316,19 @@
         "lexco-stair-climber",
         "treadmill-m990t",
         "treadmill-lt7xl"
-      ]
+      ],
+      "usageGuide": {
+        "steps": [
+          "계단이 멈춘 상태에서 손잡이를 잡고 올라가요.",
+          "낮은 단계로 시작해 발바닥을 계단에 충분히 올리고 일정하게 디뎌요.",
+          "정지한 뒤 계단이 완전히 멈추면 손잡이를 잡고 내려와요."
+        ],
+        "cautions": [
+          "옆으로 돌거나 계단을 건너뛰지 않아요.",
+          "몸을 손잡이에 매달지 말고 균형을 잡기 어려우면 속도를 낮춰요."
+        ],
+        "reference": "stairs"
+      }
     },
     {
       "id": "dumbbell-shoulder-press",
@@ -821,10 +1337,22 @@
       "category": "dumbbell",
       "usesEquipmentId": "dumbbells",
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "어깨·삼두",
+        "setup": "앉아서 발을 딛고 덤벨을 편한 어깨 높이에 둬요.",
+        "form": "허리를 젖히지 않고 위로 밀어요."
       },
       "settingFields": [],
-      "alternativeIds": []
+      "alternativeIds": [],
+      "usageGuide": {
+        "steps": [
+          "안정된 벤치에 앉아 손목을 팔꿈치 위에 가깝게 둬요.",
+          "덤벨을 머리 위로 밀었다가 어깨가 편한 범위까지 천천히 내려요."
+        ],
+        "cautions": [
+          "양쪽 덤벨을 위에서 부딪치거나 하강 중 어깨가 불편한 지점을 억지로 넘기지 않아요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "dumbbell-one-arm-row",
@@ -833,10 +1361,22 @@
       "category": "dumbbell",
       "usesEquipmentId": "dumbbells",
       "summary3Lines": {
-        "target": "상체 당기기"
+        "target": "등·광배근",
+        "setup": "평평하고 안정된 벤치에 한 손을 짚고 몸통을 고정해요.",
+        "form": "팔꿈치를 몸통 옆 뒤쪽으로 보내요."
       },
       "settingFields": [],
-      "alternativeIds": []
+      "alternativeIds": [],
+      "usageGuide": {
+        "steps": [
+          "벤치에 손을 단단히 짚고, 양발로 바닥을 딛거나 같은 쪽 무릎을 벤치에 안정적으로 올려요.",
+          "반대 손의 덤벨을 팔꿈치를 뒤로 보내며 당겼다가 천천히 내려요. 양쪽을 번갈아 해요."
+        ],
+        "cautions": [
+          "덤벨을 올리려고 몸통을 틀거나 허리를 굽혔다 펴지 않아요."
+        ],
+        "reference": "nasm"
+      }
     },
     {
       "id": "dumbbell-lateral-raise",
@@ -845,10 +1385,72 @@
       "category": "dumbbell",
       "usesEquipmentId": "dumbbells",
       "summary3Lines": {
-        "target": "상체 밀기"
+        "target": "어깨 측면",
+        "setup": "발을 안정적으로 딛고 양손에 가벼운 덤벨을 들어요.",
+        "form": "팔꿈치를 약간 굽히고 옆에서 조금 앞쪽으로 들어요."
       },
       "settingFields": [],
-      "alternativeIds": []
+      "alternativeIds": [],
+      "usageGuide": {
+        "steps": [
+          "어깨를 내리고 몸통을 고정한 채 팔을 어깨 높이 이내의 편한 범위로 들어요.",
+          "팔꿈치 각도를 유지하며 무게를 천천히 내려요."
+        ],
+        "cautions": [
+          "몸을 흔들거나 어깨를 으쓱해서 덤벨을 올리지 않아요."
+        ],
+        "reference": "nasm"
+      }
     }
-  ]
+  ],
+  "guideReferences": {
+    "strength": {
+      "label": "Life Fitness 핀식 근력 기구 사용자 설명서",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/360043013933"
+    },
+    "plate": {
+      "label": "Life Fitness 원판식 기구 안내",
+      "url": "https://www.lifefitness.com/en-us/customer-support/education-hub/blog/designing-a-plate-loaded-circuit"
+    },
+    "legPress": {
+      "label": "Life Fitness 레그프레스 기구 예시",
+      "url": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-arc-leg-press"
+    },
+    "rack": {
+      "label": "Hammer Strength 랙 사용자 설명서",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/1500001441041"
+    },
+    "smith": {
+      "label": "Hammer Strength 스미스 머신 기구 예시",
+      "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-vertical-smith-machine"
+    },
+    "cable": {
+      "label": "Life Fitness 듀얼 케이블 기구 예시",
+      "url": "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/life-fitness-dual-adjustable-pulley"
+    },
+    "treadmill": {
+      "label": "Life Fitness 러닝머신 비상 정지 안내",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/42814055083031"
+    },
+    "elliptical": {
+      "label": "Life Fitness 일립티컬 사용자 설명서",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/360043417833"
+    },
+    "bike": {
+      "label": "Life Fitness 안장 높이 조절 안내",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/42862231037335"
+    },
+    "recumbent": {
+      "label": "Life Fitness 등받이형 사이클 좌석 조절 안내",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/42862239184279"
+    },
+    "stairs": {
+      "label": "Life Fitness PowerMill 계단 기구 설명서",
+      "url": "https://resources.lifefitness.com/hub/life-fitness/en-US/1015938-0001-xd_e983e2aba07203a2-6e25d80d-16f07fa277b--6bce.ditamap"
+    },
+    "nasm": {
+      "label": "NASM 운동 동작 자료실",
+      "url": "https://www.nasm.org/resource-center/exercise-library"
+    }
+  }
 }
