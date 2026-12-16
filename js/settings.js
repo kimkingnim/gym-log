@@ -1,3 +1,4 @@
+import { equipmentArt } from './equipment-art.js';
 import { showEquipmentGuide } from "./equipment-guide.js";
 import { screenWakeLockSupported } from "./workout-screen.js";
 import { exportSnapshot, normalizeImport } from "./store.js";
@@ -110,15 +111,16 @@ function equipmentList(ctx, equipment) {
         ? item.weightsKg.join(" / ") + " kg" + (item.unitsPerWeight ? " · 무게별 " + item.unitsPerWeight + "개" : "") +
           (item.weightListStatus ? " · " + item.weightListStatus : "")
         : "";
-      return `<div class="settings-catalog-item">
-        <strong>${ctx.esc(item.name)}</strong>
-        ${item.usageGuide ? `<button type="button" class="settings-guide-button" data-action="settings-equipment-guide" data-id="${ctx.esc(item.id)}" aria-label="${ctx.esc(item.name)} 사용법 보기">사용법 ${ctx.icon("chevron-right", 14)}</button>` : ""}
-        <div class="settings-catalog-details">
+      return `<button type="button" class="settings-catalog-item" data-action="settings-equipment-guide" data-id="${ctx.esc(item.id)}">
+        <span class="equipment-thumb">${equipmentArt(item.id)}</span>
+        <span class="settings-catalog-details">
+          <strong>${ctx.esc(item.name)}</strong>
           ${specifications.length ? `<span>${ctx.esc(specifications.join(" · "))}</span>` : ""}
           ${weights ? `<span>${ctx.esc(weights)}</span>` : ""}
           ${personalSettings.length ? `<span>${ctx.esc(personalSettings.join(" · "))}</span>` : ""}
-        </div>
-      </div>`;
+        </span>
+        <span class="settings-guide-button">사용법 ${ctx.icon("chevron-right", 14)}</span>
+      </button>`;
     }).join("")}</div>`;
   }).join("");
 }
@@ -173,7 +175,7 @@ export function renderSettings(ctx) {
         ${ctx.ui.settingsEquipment ? equipmentList(ctx, equipment) : ""}
       </section>
     </div>
-    <p class="settings-version">앱 버전 v1.6</p>
+    <p class="settings-version">앱 버전 v1.7</p>
   </div>`;
 }
 

@@ -432,7 +432,7 @@ main {
   font-size:17px;
 }
 
-.metric-icon,.choice-icon,.preview-icon {
+.metric-icon,.choice-icon {
   width:32px;
   height:32px;
   display:grid;
@@ -962,7 +962,7 @@ body {
 .mini-mode,.activity-panel,.settings-card,.rec-input-card,.rec-trend,.rec-calendar {
   box-shadow:0 3px 0 #8f846418;
 }
-.mode-symbol,.metric-icon,.settings-icon,.wk-item-icon {
+.mode-symbol,.metric-icon,.settings-icon {
   transform:rotate(-5deg);
   border-radius:10px;
   box-shadow:0 0 0 2px white, 1px 3px 0 2px #93867425;
@@ -982,7 +982,7 @@ body {
 .weight-panel { border-top-color:#e8b9d0; }
 .week-day.current b { background:#f4daed; }
 .rec-chart-empty { background:repeating-linear-gradient(#fffaf1 0 24px,#e9dfcc 24px 25px); }
-.settings-card:nth-child(2n) .settings-icon,.wk-item-icon.wk-aerobic { background:#eee5f5; color:#695779; }
+.settings-card:nth-child(2n) .settings-icon { background:#eee5f5; color:#695779; }
 .wk-success-icon { outline:3px dashed #d8c9a5; outline-offset:4px; }
 @media (max-width:760px) {
   .routine-sticker { right:2%; bottom:12%; height:72%; width:43%; }
@@ -1079,3 +1079,60 @@ body {
 .routine-custom-form select:disabled {
   opacity: .65;
 }
+
+/* Shared equipment illustrations */
+.equipment-thumb {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 50px;
+  padding: 2px;
+  border-radius: 13px;
+  background: #f5effb;
+  border: 1px solid #eee3f7;
+  flex: none;
+}
+.equipment-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.preview-equipment {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 9px;
+  background: transparent;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.preview-equipment small { white-space: nowrap; }
+.preview-hint { color: var(--accent); font-size: .84rem; margin-top: 5px; }
+.routine-equipment-slot { align-items: end; }
+.routine-equipment-slot.cardio-slot { grid-template-columns: minmax(0,1fr); }
+.routine-equipment-slot .routine-thumb {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  text-align: left;
+  background: #f5effb;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.routine-thumb .equipment-thumb { width: 44px; height: 38px; border: none; }
+.routine-thumb small {
+  margin-left: auto;
+  flex: none;
+  font-size: .78rem;
+  color: var(--accent);
+}
+button { -webkit-tap-highlight-color: #8753af1a; }
+.routine-custom-form select { min-width: 0; text-overflow: ellipsis; }

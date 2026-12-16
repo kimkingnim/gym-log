@@ -1,3 +1,4 @@
+import { equipmentArt } from './equipment-art.js';
 import { showEquipmentGuide } from './equipment-guide.js';
 import { dailyRoutine, routineStyle } from './routines.js';
 
@@ -199,7 +200,7 @@ function renderList(ctx) {
       const prior = previousItem(ctx, item.equipmentId);
       const hasProgress = item.type === 'weight' && item.sets.some(s => s.completed);
       return `<button class="wk-item panel" data-action="wk-open" data-index="${index}">
-        <span class="wk-item-icon ${item.type === 'cardio' ? 'wk-aerobic' : ''}">${ctx.icon(item.type === 'cardio' ? 'activity' : 'dumbbell', 22)}</span>
+        <span class="equipment-thumb">${equipmentArt(info.id) || ctx.icon('dumbbell',22)}</span>
         <span class="wk-item-copy"><strong>${ctx.esc(info.name)}</strong><small>${prior ? '지난번 ' + lastSummary(prior) : item.type === 'weight' ? `웨이트 · ${item.sets.length}세트` : `유산소 · ${item.minutes}분`}</small></span>
         <span class="wk-status ${isDone(item) ? 'is-done' : hasProgress ? 'is-started' : ''}">${progressLabel(item)}</span>${ctx.icon('chevron-right', 16)}
       </button>`;
@@ -221,8 +222,11 @@ function stepper(ctx, value, options) {
 function renderGuide(ctx, info) {
   const lines = info.summary3Lines || {};
   return `<section class="panel wk-guide">
-    <div class="wk-section-top"><h2 class="section-title">기구 안내</h2><button class="wk-link" data-action="wk-posture">사용법 보기 ${ctx.icon('chevron-right', 14)}</button></div>
-    <dl class="wk-guide-lines">${[['대상 부위', 'target'], ['세팅', 'setup'], ['자세', 'form']].map(([label, key]) => `<div><dt>${label}</dt><dd>${ctx.esc(lines[key] || '확인 필요')}</dd></div>`).join('')}</dl>
+    <button class="wk-guide-open" data-action="wk-posture">
+      <span class="equipment-thumb">${equipmentArt(info.id)}</span>
+      <span><strong>${ctx.esc(lines.target || '기구 안내')}</strong><small>그림과 사용법 보기 ${ctx.icon('chevron-right', 15)}</small></span>
+    </button>
+    <dl class="wk-guide-lines">${[['세팅', 'setup'], ['자세', 'form']].map(([label, key]) => `<div><dt>${label}</dt><dd>${ctx.esc(lines[key] || '확인 필요')}</dd></div>`).join('')}</dl>
   </section>`;
 }
 
@@ -366,7 +370,7 @@ function handleSessionAction(action, el, ctx) {
       if (session.routineStyle === 'custom') return;
       ctx.modal(`다른 ${item.type === 'cardio' ? '유산소' : '기구'}로 바꾸기`, `
         ${countEntries([item]) ? '<p class="wk-dialog-note">이미 완료한 기록은 목록에 보관해요.</p>' : ''}
-        <div class="wk-replacements">${info.alternativeIds.filter(id => Object.hasOwn(ctx.catalog, id)).map(id => `<button class="button secondary" data-action="wk-use" data-id="${ctx.esc(id)}">${ctx.esc(equip(ctx, id).name)} ${ctx.icon('chevron-right', 16)}</button>`).join('')}</div>`);
+        <div class="wk-replacements">${info.alternativeIds.filter(id => Object.hasOwn(ctx.catalog, id)).map(id => `<button class="button secondary" data-action="wk-use" data-id="${ctx.esc(id)}"><span class="equipment-thumb">${equipmentArt(id)}</span>${ctx.esc(equip(ctx, id).name)} ${ctx.icon('chevron-right', 16)}</button>`).join('')}</div>`);
       return;
     case 'wk-use':
       if (session.routineStyle !== 'custom') replaceItem(ctx, index, el.dataset.id);

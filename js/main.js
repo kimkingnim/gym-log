@@ -1,5 +1,7 @@
+import { equipmentArt } from './equipment-art.js';
+import { showEquipmentGuide } from './equipment-guide.js';
 import { dailyRoutine, routineStyle } from './routines.js';
-import { renderRoutineStyle, editCustomRoutine, changeRoutineArea, handleRoutineSettings } from './routine-settings.js';
+import { renderRoutineStyle, editCustomRoutine, changeRoutineArea, updateRoutineThumbnail, handleRoutineSettings } from './routine-settings.js';
 import { restStatusForDays } from './attendance.js';
 import { syncWorkoutScreen } from './workout-screen.js';
 import { loadState, saveState, esc, today, STORAGE_KEY } from './store.js';
@@ -24,9 +26,13 @@ function modal(title, html, options = {}) {
   document.getElementById('sheet-content').innerHTML = html;
   document.getElementById('sheet-close').hidden = locked;
   if (!sheet.open) sheet.showModal();
-  sheet.querySelector('.sheet-inner').scrollTop = 0;
+  sheet.scrollTop = 0;
 }
-function closeModal() { if (sheet.open) sheet.close(); locked = false; }
+function closeModal() {
+  sheet.querySelector('.guide-overlay[open]')?.close();
+  if (sheet.open) sheet.close();
+  locked = false;
+}
 function toast(message) {
   const node = document.getElementById('toast');
   node.textContent = message;
@@ -59,9 +65,9 @@ function previewMode(mode) {
   const minutesByMode = {standard: settings.defaultStandardCardioMin, short_combo: settings.defaultShortCardioMin, short_cardio: settings.defaultShortOnlyCardioMin ?? 20};
   const lastMinutes = minutesByMode[mode];
   const items = [...routine.weightEquipmentIds, routine.cardioEquipmentId];
-  const list = items.map(id => `<li><span class="preview-icon">${icon(id === routine.cardioEquipmentId ? 'shoe' : 'dumbbell',20)}</span><strong>${esc(ctx.catalog[id]?.name || id)}</strong><small>${id === routine.cardioEquipmentId ? '유산소' : '웨이트'}</small></li>`).join('');
+  const list = items.map(id => `<li><button type="button" class="preview-equipment" data-action="equipment-view" data-id="${esc(id)}"><span class="equipment-thumb">${equipmentArt(id)}</span><strong>${esc(ctx.catalog[id]?.name || id)}</strong><small>${id === routine.cardioEquipmentId ? '유산소' : '웨이트'}</small>${icon('chevron-right',15)}</button></li>`).join('');
   const description = mode === 'short_cardio' ? '유산소만 진행하는 루틴이에요.' : '헬스장에서 비어 있는 기구부터 시작하세요.';
-  modal(routine.label, `<p class="modal-lead">${description}</p><ul class="preview-list">${list}</ul><p class="preview-note">${icon('clock',16)} 유산소 기본 목표 ${lastMinutes}분 · 지난 기록이 있으면 자동 채움</p><button class="button primary full" data-action="start" data-mode="${mode}" data-routine-date="${date}">${icon('dumbbell',19)}운동 시작</button>`);
+  modal(routine.label, `<p class="modal-lead">${description}</p><p class="preview-hint">기구를 누르면 그림과 사용법을 볼 수 있어요.</p><ul class="preview-list">${list}</ul><p class="preview-note">${icon('clock',16)} 유산소 기본 목표 ${lastMinutes}분 · 지난 기록이 있으면 자동 채움</p><button class="button primary full" data-action="start" data-mode="${mode}" data-routine-date="${date}">${icon('dumbbell',19)}운동 시작</button>`);
 }
 function selectShort() {
   const shortCombo = dailyRoutine(ctx, 'short_combo');
@@ -145,6 +151,11 @@ function act(action, el) {
   if (action === 'nav') { go(el.dataset.page); return; }
   if (action === 'resume') { go('workout'); return; }
   if (action === 'sync-pending') { return ctx.retryBackup(); }
+  if (action === 'equipment-view') {
+    const info = ctx.catalog[el.dataset.id];
+    if (info?.usageGuide) showEquipmentGuide(ctx, info);
+    return;
+  }
   if (handleRoutineSettings(action, el, ctx)) return;
   if (['preview','short','rest','start'].includes(action) && ctx.state.activeSession) { go('workout'); return; }
   if (action === 'preview') { previewMode(el.dataset.mode); return; }
@@ -202,6 +213,7 @@ async function boot() {
   document.addEventListener('change', async event => {
     const field = event.target;
     if (field.matches('select[data-routine-area]')) changeRoutineArea(ctx, field);
+    if (field.matches('select[data-routine-equipment]')) updateRoutineThumbnail(ctx, field);
     if (field.matches('input[type=file][data-import]')) {
       try { await handleImport(field, ctx); } catch (error) { reportError(error); }
     }

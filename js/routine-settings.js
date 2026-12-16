@@ -1,3 +1,4 @@
+import { equipmentArt } from './equipment-art.js';
 import { customEquipment, ROUTINE_STYLES, routineStyle, validCustomEquipment } from './routines.js';
 
 export function renderRoutineStyle(ctx) {
@@ -45,6 +46,21 @@ export function changeRoutineArea(ctx, select) {
   equipment.innerHTML = equipmentOptions(ctx, options, '', group ? '기구 선택' : '부위 먼저 선택');
   equipment.disabled = !group;
   equipment.required = Boolean(group);
+  updateRoutineThumbnail(ctx, equipment);
+}
+
+function routineThumbnail(ctx, id) {
+  const info = ctx.catalog[id];
+  return `<button type="button" class="routine-thumb" data-action="equipment-view"
+    data-id="${ctx.esc(id || '')}" aria-label="${ctx.esc(info?.name || '')} 그림과 사용법" ${info ? '' : 'hidden'}>
+    <span class="equipment-thumb">${equipmentArt(id)}</span>
+    <strong>${ctx.esc(info?.name || '')}</strong>
+    <small>사용법 ${ctx.icon('chevron-right', 14)}</small>
+  </button>`;
+}
+
+export function updateRoutineThumbnail(ctx, select) {
+  select.closest('.routine-equipment-slot').querySelector('.routine-thumb').outerHTML = routineThumbnail(ctx, select.value);
 }
 
 export function editCustomRoutine(ctx) {
@@ -59,19 +75,23 @@ export function editCustomRoutine(ctx) {
       `<option value="${group}" ${group === selectedGroup ? 'selected' : ''}>${group}</option>`).join('');
     return `<div class="routine-equipment-slot">
       <label>부위 ${index + 1}<select data-routine-area ${index === 0 ? 'required' : ''}>
-        <option value="">${index === 0 ? '부위 선택' : '선택 안 함'}</option>${groupOptions}
+        <option value="">${index === 0 ? '선택' : '없음'}</option>${groupOptions}
       </select></label>
       <label>기구 ${index + 1}<select name="${mode}" data-routine-equipment ${selectedGroup ? 'required' : 'disabled'}>
         ${equipmentOptions(ctx, available, value, selectedGroup ? '기구 선택' : '부위 먼저 선택')}
       </select></label>
+      ${routineThumbnail(ctx, value)}
     </div>`;
   }).join('');
   ctx.modal('내 루틴 기구 고르기', `<form class="routine-custom-form" data-action="routine-save-custom">
     <fieldset><legend>기본 1시간 · 최대 4종</legend>${slots('standard', 4)}</fieldset>
     <fieldset><legend>짧게 20분 · 최대 2종</legend>${slots('short_combo', 2)}</fieldset>
-    <label>공통 유산소 기구<select name="cardio" required>
+    <div class="routine-equipment-slot cardio-slot">
+    <label>공통 유산소 기구<select name="cardio" data-routine-equipment required>
       ${equipmentOptions(ctx, cardio, saved?.cardio, '기구 선택')}
     </select></label>
+    ${routineThumbnail(ctx, saved?.cardio)}
+    </div>
     <p class="routine-form-error" role="alert" hidden></p>
     <div class="routine-form-actions">
       <button type="button" data-action="routine-style" class="button secondary">뒤로</button>
